@@ -168,11 +168,15 @@ export default async function Blogs() {
                             coverPrefetchSrc={coverSrc}
                         >
                             <div className="flex justify-between items-start gap-4">
-                                <div className="flex flex-col gap-1 h-full justify-center mt-1">
-                                    <h2 className="text-base font-[450] group-hover:underline text-wrap leading-[1.3]">
+                                <div className="flex flex-col gap-1.5 h-full justify-center mt-1">
+                                    <h2 className="text-base font-[450] group-hover:underline text-wrap leading-snug">
                                         {title}
                                     </h2>
-                                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                                    <p className="text-sm font-[350] text-foreground/70 empty:hidden">
+                                        {blog.properties.Abstract?.type === "rich_text" &&
+                                            blog.properties.Abstract.rich_text[0]?.plain_text}
+                                    </p>
+                                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
                                         {blog.properties["Publish Date"]?.type === "date" &&
                                             blog.properties["Publish Date"]?.date?.start}
                                         {readTimesBySlug[slug] && (
@@ -185,10 +189,6 @@ export default async function Blogs() {
                                             </span>
                                         )}
                                         <BlogListStats stats={statsBySlug[slug]} small />
-                                    </p>
-                                    <p className="text-sm font-[350] text-foreground/70">
-                                        {blog.properties.Abstract?.type === "rich_text" &&
-                                            blog.properties.Abstract.rich_text[0]?.plain_text}
                                     </p>
                                 </div>
                                 {blog.cover && coverSrc && (
