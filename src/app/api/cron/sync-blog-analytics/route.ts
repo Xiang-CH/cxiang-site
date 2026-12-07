@@ -1,7 +1,6 @@
-import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isDatabaseConfigured } from "@/db";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, revalidateContentTag } from "@/lib/cache-tags";
 import { syncRecentVercelBlogPageviews } from "@/lib/vercel-blog-analytics";
 
 /**
@@ -21,7 +20,7 @@ export async function GET(request: NextRequest) {
 
     try {
         const result = await syncRecentVercelBlogPageviews();
-        revalidateTag(CACHE_TAGS.blogStats, "max");
+        revalidateContentTag(CACHE_TAGS.blogStats);
         return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
     } catch (error) {
         console.error("Unable to sync Vercel blog analytics", error);

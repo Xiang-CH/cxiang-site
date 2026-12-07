@@ -104,16 +104,6 @@ export function getVercelCliError(stdout: string, stderr: string, exitCode: numb
 }
 
 /**
- * Extracts a blog post slug from a route path.
- *
- * @param value - The value to interpret as a blog route path
- * @returns The blog post slug, or `null` when the value is not a canonical blog path
- */
-export function slugFromBlogPath(value: unknown): string | null {
-    return getBlogSlugFromPath(value);
-}
-
-/**
  * Extracts and aggregates canonical blog post view totals from Vercel metrics data.
  *
  * @param payload - Vercel metrics JSON containing a `data` array of metric rows
@@ -133,7 +123,7 @@ export function extractViewTotals(payload: unknown): ViewTotal[] {
     for (const row of data) {
         if (!row || typeof row !== "object") continue;
         const record = row as Record<string, unknown>;
-        const slug = slugFromBlogPath(record.request_path);
+        const slug = getBlogSlugFromPath(record.request_path);
         const views = Number(record[ROLLUP_COLUMN]);
         if (!slug || !Number.isSafeInteger(views) || views < 0) continue;
 

@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { type ReactNode } from "react";
 import { type CodeBlock, type ExtendedRecordMap } from "notion-types";
-import SponsorCard from "@/components/sponser-card";
+import SponsorCard from "@/components/sponsor-card";
 import CopyPageMenu from "./copy-page-menu";
 import "./notion.css";
 
@@ -65,7 +65,12 @@ export default function NotionPageClient({
             showTableOfContents
             recordMap={recordMap}
             fullPage={fullPage}
-            pageAside={<><CopyPageMenu slug={slug} />{stats}</>}
+            pageAside={
+                <>
+                    <CopyPageMenu slug={slug} />
+                    {stats}
+                </>
+            }
             components={{
                 Code: CustomCode,
                 Collection,

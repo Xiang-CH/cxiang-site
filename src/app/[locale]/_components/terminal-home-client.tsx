@@ -5,7 +5,7 @@ import { skills } from "./skills";
 import { TypewriterText } from "./typewriter-text-client";
 import { GitHubLogoIcon, LinkedInLogoIcon, FileTextIcon } from "@radix-ui/react-icons";
 import XTwitterIcon from "@/components/icons/twitter-icon";
-import Shuffle from "@/components/shuffle";
+import { TerminalName } from "./terminal-name";
 import type { TerminalContent } from "./terminal-content";
 import { TerminalHomeLocalePicker } from "./terminal-home-locale-picker";
 import { TerminalHomeViewTransition } from "./terminal-home-view-transition";
@@ -65,24 +65,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             </p>
                             <Cmd>$ whoami</Cmd>
                             <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-3">
-                                <Shuffle
-                                    text="Chen Xiang"
-                                    shuffleDirection="right"
-                                    duration={0.35}
-                                    animationMode="evenodd"
-                                    shuffleTimes={1}
-                                    ease="power3.out"
-                                    stagger={0.03}
-                                    threshold={0.1}
-                                    triggerOnce={true}
-                                    triggerOnHover
-                                    respectReducedMotion={true}
-                                    loop={false}
-                                    tag="h1"
-                                    loopDelay={10}
-                                    textAlign="left"
-                                    className="text-[3rem] tracking-tighter scale-y-115"
-                                />
+                                <TerminalName />
                                 {content.locale != "en" && (
                                     <h2 className="text-[clamp(1.5rem,2vw,2.5rem)] opacity-40 leading-none">
                                         <TypewriterText

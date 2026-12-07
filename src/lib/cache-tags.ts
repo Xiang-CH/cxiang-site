@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+
 export const CACHE_TAGS = {
     blogs: "content:blogs",
     blogSlugs: "content:blogs:slugs",
@@ -11,6 +13,8 @@ export function getBlogTag(slug: string) {
     return `content:blog:${slug}`;
 }
 
-export function getLlmsTag(locale: string) {
-    return `content:llms:${locale}`;
+export function revalidateContentTag(tag: string) {
+    // Mark content stale for background regeneration. Expiring a tag makes
+    // Next 16.2 read the clock during static Route Handler regeneration.
+    revalidateTag(tag, {});
 }

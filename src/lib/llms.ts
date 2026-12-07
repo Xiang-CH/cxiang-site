@@ -1,7 +1,6 @@
 import { skills } from "@/app/[locale]/_components/skills";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "./seo";
-import { prefersMarkdown } from "./accept";
 
 type Messages = typeof import("../../locales/en.json");
 
@@ -32,8 +31,6 @@ export function resolveLocale(pathname: string): string {
     }
     return routing.defaultLocale;
 }
-
-export { prefersMarkdown };
 
 export function estimateTokens(text: string): number {
     // Rough GPT-style estimate: ~4 characters per token. Good enough for
@@ -74,17 +71,6 @@ export function markdownResponse(
         status,
         headers,
     });
-}
-
-export function htmlPathnameFromMarkdown(pathname: string): string {
-    if (!pathname.endsWith(".md")) return pathname;
-    const withoutExt = pathname.slice(0, -3) || "/";
-    const defaultLocalePrefix = `/${routing.defaultLocale}`;
-    if (withoutExt === defaultLocalePrefix) return "/";
-    if (withoutExt.startsWith(`${defaultLocalePrefix}/`)) {
-        return withoutExt.slice(defaultLocalePrefix.length) || "/";
-    }
-    return withoutExt;
 }
 
 export function canonicalLinkHeaderForPath(pathname: string): string {
@@ -219,14 +205,8 @@ export async function buildMarkdownForPath(
 
     const blogMatch = path.match(/^\/blogs?\/([^\/?#]+)$/);
     if (blogMatch) {
-        const slug = blogMatch[1];
         const mod = await import("./llms-notion");
-        const canonical = await mod.resolveCanonicalBlogSlug(slug);
-        if (!canonical) return { kind: "notFound" };
-        if (canonical !== slug) {
-            return { kind: "redirect", to: `/blog/${canonical}` };
-        }
-        return { kind: "ok", body: await mod.buildBlogPostMarkdown(canonical) };
+        return mod.buildBlogMarkdown(blogMatch[1]);
     }
 
     return { kind: "notFound" };

@@ -1,9 +1,8 @@
-import { NextResponse } from "next/server";
 import { routing } from "@/i18n/routing";
+import { htmlPathnameFromMarkdown } from "@/lib/markdown-path";
 import {
     buildMarkdownForPath,
     canonicalLinkHeaderForPath,
-    htmlPathnameFromMarkdown,
     markdownResponse,
     resolveLocale,
 } from "@/lib/llms";
@@ -53,7 +52,7 @@ export async function generateStaticParams(): Promise<{ path: string[] }[]> {
  * Proxy bundle strips `"use cache"` directives, so builders must not be
  * reachable from `proxy.ts`).
  */
-export async function GET(req: Request, { params }: { params: Promise<{ path?: string[] }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
     const { path } = await params;
     const pathname = path && path.length > 0 ? `/${path.join("/")}` : "/";
     const locale = resolveLocale(pathname);
@@ -73,11 +72,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ path?: s
     }
 
     if (result.kind === "redirect") {
-        // Redirect to the canonical HTML URL; the proxy will re-rewrite it
-        // to `/api/md/<canonical>` once the agent follows the 301 with the
-        // same `Accept: text/markdown` header.
-        const url = new URL(result.to, req.url);
-        return NextResponse.redirect(url, 301);
+        // A relative Location keeps the canonical redirect cacheable and preserves the request host.
+        return new Response("Moved Permanently", { status: 301, headers: { Location: result.to } });
     }
 
     return markdownResponse(result.body, { canonicalPathname });

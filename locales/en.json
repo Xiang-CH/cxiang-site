@@ -3,7 +3,6 @@
         "name": "Chen Xiang",
         "nameSecondary": "陈想",
         "role": "Software Developer",
-        "about": "Transforming Ideas into Code, Code into Reality.",
         "links": {
             "github": "GitHub",
             "linkedin": "LinkedIn",
@@ -13,9 +12,7 @@
     },
     "main": {
         "about": {
-            "label": "About",
-            "content": "I am a <b>Software Engineer</b> on the <b>full stack team at HireEZ</b>. I love coding solutions to real-world problems, more recently through the use of AI.\n\nMost comfortable with full stack development in <b>TypeScript</b> and coding data/ML tasks in <b>Python</b>.",
-            "contentHref": "https://www.hku.hk"
+            "label": "About"
         },
         "skills": {
             "label": "My Stack",
@@ -37,7 +34,6 @@
                     "position": "AI Developer Intern",
                     "company": "Apple Inc.",
                     "website": "https://www.apple.com",
-                    "logo": "/images/apple-logo.png",
                     "duration": "May 2026 - Sep 2026",
                     "commit": "a7f3c2e"
                 },
@@ -45,7 +41,6 @@
                     "position": "Research Assistant (LLM Application)",
                     "company": "The University of Hong Kong",
                     "website": "https://www.hku.hk",
-                    "logo": "/images/hku-logo.png",
                     "duration": "June 2023 - May 2024, Sep 2024 - Sep 2026",
                     "commit": "1b9d4f8"
                 },
@@ -53,23 +48,14 @@
                     "position": "Assistant Software Development Engineer (Intern)",
                     "company": "iFLYTEK Co., Ltd.",
                     "website": "https://www.iflytek.com",
-                    "logo": "/images/iflytek-logo-mono.png",
                     "duration": "Jun 2024 - Aug 2024",
                     "commit": "3c5d6e1"
                 }
             ]
         },
         "contact": {
-            "label": "Contact",
-            "content": "Feel free to reach out to me via email at",
-            "accounts": "or connect with me on other platforms"
+            "label": "Contact"
         }
-    },
-    "scroll-toast": {
-        "title": "Having trouble scrolling with scroll wheel?",
-        "description": "Would you like to disable scroll snapping for smoother navigation?",
-        "action": "Disable Scroll Snapping",
-        "success": "Scroll snapping disabled. You can re-enable it by refreshing the page."
     },
     "terminal": {
         "onboarding": "ONBOARDING",
@@ -83,7 +69,6 @@
         ],
         "agentMsg": "Hi Agents, you are probably looking for",
         "sysInit": "XIANG-OS v2026.11",
-        "sysKernel": "▊ Kernel modules loaded. Awaiting input...",
         "about": "Software Engineer on the full stack team at HireEZ. I love building AI-powered solutions to real-world problems.",
         "stack": "Most comfortable with full stack development in Typescript and coding data/ML tasks in Python.",
         "contactIntro": "Feel free to reach out and connect!",

@@ -4,11 +4,9 @@ export type TerminalContent = {
     systemInfo: string;
     agentMsg: string;
     name: string;
-    nameSecondary: string;
     typedRole: string;
     typedRoles: string[];
     sysInit: string;
-    sysKernel: string;
     cliLauncher: string;
     links: {
         github: string;
@@ -18,7 +16,6 @@ export type TerminalContent = {
     };
     about: string;
     stack: string;
-    contactIntro: string;
     sectionLabels: {
         about: string;
         skills: string;

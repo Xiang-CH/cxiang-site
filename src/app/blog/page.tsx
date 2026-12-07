@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { getBlog, getBlogs, getAllPostsMeta, type PostMeta } from "@/lib/notion";
+import { getBlogIndex, getBlogReadTime, type PostMeta } from "@/lib/notion";
 import { type PageObjectResponse } from "@notionhq/client";
 import { isDatabaseConfigured } from "@/db";
 import { getPublicBlogStats, type PublicBlogStats } from "@/lib/blog-stats";
@@ -12,7 +12,6 @@ import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import { BREADCRUMB_SITE_URL } from "@/lib/breadcrumb-json-ld";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import { createPageMetadata } from "@/lib/seo";
-import { getRecordMapReadTimeMinutes } from "@/lib/read-time";
 
 export const metadata: Metadata = {
     ...createPageMetadata({
@@ -73,10 +72,8 @@ async function getServerBlogReadTimes(metas: PostMeta[]): Promise<Record<string,
             const batch = metas.slice(index, index + MAX_CONCURRENT_BLOG_READ_TIME_FETCHES);
             const readTimes = await Promise.allSettled(
                 batch.map(async ({ id, slug }) => {
-                    const recordMap = await getBlog(id);
-                    return recordMap
-                        ? ([slug, getRecordMapReadTimeMinutes(recordMap)] as const)
-                        : null;
+                    const minutes = await getBlogReadTime(id, slug);
+                    return minutes === null ? null : ([slug, minutes] as const);
                 })
             );
 
@@ -104,20 +101,15 @@ export default async function Blogs() {
     cacheLife("max");
     cacheTag(CACHE_TAGS.blogs, CACHE_TAGS.blogSlugs, CACHE_TAGS.blogStats);
 
-    let response;
-    let metas: PostMeta[] = [];
+    let index;
     try {
-        response = await getBlogs();
-        metas = await getAllPostsMeta(response);
+        index = await getBlogIndex();
     } catch (error) {
         console.error("Error fetching blogs:", error);
         return <ErrorLoadingBlogs />;
     }
-    // console.log(response)
-
-    if (!response) {
-        return <ErrorLoadingBlogs />;
-    } else if (response.results.length === 0) {
+    const { response, metas, byId } = index;
+    if (response.results.length === 0) {
         return (
             <>
                 <BreadcrumbJsonLd
@@ -151,7 +143,7 @@ export default async function Blogs() {
                             ? (blog.properties.Title.title[0]?.plain_text ?? "Untitled")
                             : "Untitled";
 
-                    const slug = metas.find((m) => m.id === blog.id)?.slug || blog.id;
+                    const slug = byId.get(blog.id)?.slug || blog.id;
 
                     const coverSrc =
                         blog.cover?.type === "external"
