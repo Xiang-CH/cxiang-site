@@ -1,6 +1,7 @@
 import "./terminal-home-client.css";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Press_Start_2P } from "next/font/google";
 import { skills } from "./skills";
 import { TypewriterText } from "./typewriter-text-client";
 import { GitHubLogoIcon, LinkedInLogoIcon, FileTextIcon } from "@radix-ui/react-icons";
@@ -12,6 +13,12 @@ import { TerminalHomeViewTransition } from "./terminal-home-view-transition";
 import { TerminalHomeCliLauncher } from "./terminal-home-cli-launcher";
 
 export type { TerminalContent } from "./terminal-content";
+
+const headingFont = Press_Start_2P({
+    subsets: ["latin"],
+    weight: "400",
+    display: "swap",
+});
 
 function Box({ label, children }: { label: string; children: ReactNode }) {
     return (
@@ -65,7 +72,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             </p>
                             <Cmd>$ whoami</Cmd>
                             <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-3">
-                                <TerminalName />
+                                <TerminalName className={headingFont.className} />
                                 {content.locale != "en" && (
                                     <h2 className="text-[clamp(1.5rem,2vw,2.5rem)] opacity-40 leading-none">
                                         <TypewriterText

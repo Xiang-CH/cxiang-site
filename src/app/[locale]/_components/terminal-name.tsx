@@ -6,7 +6,7 @@ const name = "Chen Xiang";
 const duration = 350;
 const stagger = 30;
 
-export function TerminalName() {
+export function TerminalName({ className }: { className: string }) {
     const heading = useRef<HTMLHeadingElement>(null);
 
     useEffect(() => {
@@ -67,8 +67,7 @@ export function TerminalName() {
         <h1
             ref={heading}
             aria-label={name}
-            className="inline-block text-left text-[3rem] leading-none tracking-tighter scale-y-115 uppercase"
-            style={{ fontFamily: "sans-serif" }}
+            className={`inline-block text-left text-[clamp(1rem,7vw,3rem)] leading-none scale-y-115 uppercase ${className}`}
         >
             {name.split(" ").map((word, index) => (
                 <Fragment key={word}>
