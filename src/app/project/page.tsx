@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/page-heading";
 import { cacheLife, cacheTag } from "next/cache";
 import { getProjects } from "@/lib/notion";
 import { type PageObjectResponse } from "@notionhq/client";
@@ -65,9 +66,9 @@ export default async function Projects() {
                 <BreadcrumbJsonLd
                     entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
                 />
-                <main className="w-full h-screen flex flex-col justify-center items-center">
-                    <h1>Project</h1>
-                    <p>Coming soon...</p>
+                <main className="w-full">
+                    <PageHeading title="Projects" />
+                    <p className="py-12 text-muted-foreground">Coming soon…</p>
                 </main>
             </>
         );
@@ -78,9 +79,9 @@ export default async function Projects() {
             <BreadcrumbJsonLd
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
             />
-            <main className="w-full max-w-md sm:max-w-3xl lg:max-w-5xl h-full py-6 mx-auto">
-                <h1 className="sr-only">Projects</h1>
-                <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+            <main className="w-full">
+                <PageHeading title="Projects" />
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-7">
                     {response.results.map((item) => {
                         if (item.object !== "page" || !("properties" in item)) return;
                         const project = item as PageObjectResponse;
@@ -103,7 +104,7 @@ export default async function Projects() {
 
                         return (
                             <div
-                                className="flex flex-col break-inside-avoid mb-6 border rounded-xl pb-2.5 gap-2 bg-neutral-50/40 dark:bg-neutral-900"
+                                className="flex min-w-0 flex-col gap-3 bg-card border rounded-xl pb-5 overflow-hidden hover:border-primary/60 transition-colors"
                                 key={project.id}
                             >
                                 {redirect ? (
@@ -122,10 +123,10 @@ export default async function Projects() {
                                     </OpenViewerLink>
                                 )}
 
-                                <div className="flex px-3.5 gap-1 mt-1">
+                                <div className="flex flex-wrap gap-3 mt-auto pt-2 px-5">
                                     {project.properties.Repo.type === "url" &&
                                         project.properties.Repo.url && (
-                                            <Badge className="py-0.5 px-1.5 rounded-xl">
+                                            <Badge className="bg-transparent text-primary font-mono p-0">
                                                 <Link
                                                     href={project.properties.Repo.url}
                                                     className="flex items-center hover:underline text-xs"
@@ -139,7 +140,7 @@ export default async function Projects() {
 
                                     {project.properties["Landing Page"].type === "url" &&
                                         project.properties["Landing Page"].url && (
-                                            <Badge className="py-0.5 px-1.5 rounded-xl bg-neutral-600 dark:bg-neutral-700 text-white">
+                                            <Badge className="bg-transparent text-primary font-mono p-0">
                                                 <Link
                                                     href={project.properties["Landing Page"].url}
                                                     className="flex items-center hover:underline text-xs "
@@ -169,7 +170,7 @@ const ProjectContent = ({ project }: { project: PageObjectResponse }) => {
     return (
         <>
             {project.cover && (
-                <div className="overflow-hidden rounded-t-xl bg-gray-100 dark:bg-neutral-900">
+                <div className="overflow-hidden bg-muted aspect-[1.9] flex items-center justify-center">
                     <Image
                         src={
                             project.cover?.type === "external"
@@ -194,15 +195,15 @@ const ProjectContent = ({ project }: { project: PageObjectResponse }) => {
                                 : 250
                         }
                         quality={40}
-                        className="w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
+                        className="w-full h-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.035]"
                     />
                 </div>
             )}
-            <div className="flex flex-col gap-1 px-4 pt-2 border-t">
-                <h2 className="text-base font-[450] group-hover:underline wrap-break-word">
+            <div className="flex flex-col gap-2 pt-4 px-5">
+                <h2 className="font-mono font-semibold text-xl group-hover:text-primary wrap-break-word">
                     {title}
                 </h2>
-                <p className="text-sm font-[350] text-foreground/70">
+                <p className="text-[15px] leading-relaxed text-muted-foreground">
                     {project.properties.Abstract?.type === "rich_text" &&
                         project.properties.Abstract.rich_text[0]?.plain_text}
                 </p>
