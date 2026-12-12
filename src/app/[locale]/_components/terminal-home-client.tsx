@@ -163,9 +163,6 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             <div className="flex flex-col gap-4">
                                 {content.experience.map((e) => (
                                     <div key={e.commit} className="pl-4 border-l-2 border-l-border">
-                                        <p className="text-[0.65rem] text-(--th-accent) mb-[0.15rem]">
-                                            commit {e.commit}
-                                        </p>
                                         <p className="text-[clamp(0.85rem,1.8vw,0.97rem)] font-semibold text-(--th-bright) ">
                                             {e.role}
                                         </p>
