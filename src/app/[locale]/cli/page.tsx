@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import info from "@/lib/info";
-import { getCliCatalog } from "@/lib/portfolio-catalog";
+import { getPortfolioCatalog } from "@/lib/portfolio-catalog";
 import { createPageMetadata } from "@/lib/seo";
 import { skills } from "../_components/skills";
 import PortfolioCli, { type CliContent } from "./_components/portfolio-cli";
@@ -66,7 +66,7 @@ export default async function CliPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
 
-    const [t, catalog] = await Promise.all([getTranslations({ locale }), getCliCatalog()]);
+    const [t, catalog] = await Promise.all([getTranslations({ locale }), getPortfolioCatalog()]);
     const lastUpdate = formatLastUpdate(locale);
     type OrgEntry = {
         position: string;

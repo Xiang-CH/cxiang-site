@@ -9,6 +9,7 @@ export type CliProject = {
     title: string;
     abstract: string;
     date?: string;
+    cover?: string;
     landingUrl?: string;
     url?: string;
     repoUrl?: string;
@@ -112,6 +113,7 @@ async function buildCliCatalog(): Promise<CliCatalog> {
                 title: readTitle(page),
                 abstract: readRichText(page, "Abstract"),
                 date: readDate(page, "Date"),
+                cover: page.cover?.type === "external" ? page.cover.external.url : undefined,
                 landingUrl: readUrl(page, "Landing Page"),
                 url: readUrl(page, "URL"),
                 repoUrl: readUrl(page, "Repo"),
@@ -143,11 +145,11 @@ async function buildCliCatalog(): Promise<CliCatalog> {
 }
 
 /**
- * Provides a client-safe content catalogue for the interactive portfolio CLI.
+ * Provides a client-safe content catalogue for the homepage and interactive CLI.
  *
  * @returns The available catalogue, or an unavailable catalogue with empty collections when Notion is unconfigured or cannot be accessed.
  */
-export async function getCliCatalog(): Promise<CliCatalog> {
+export async function getPortfolioCatalog(): Promise<CliCatalog> {
     if (!isNotionConfigured) {
         return { availability: "unavailable", projects: [], blogPosts: [] };
     }
@@ -155,7 +157,7 @@ export async function getCliCatalog(): Promise<CliCatalog> {
     try {
         return await buildCliCatalog();
     } catch (error) {
-        console.error("Error loading portfolio CLI catalogue:", error);
+        console.error("Error loading portfolio catalogue:", error);
         return { availability: "unavailable", projects: [], blogPosts: [] };
     }
 }

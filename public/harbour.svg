@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 228" fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+<defs>
+<pattern id="shade" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 4 4 0" stroke-width=".8"/></pattern>
+<pattern id="windows" patternUnits="userSpaceOnUse" width="5" height="6"><path d="M1 1v2" stroke-width="1.6"/></pattern>
+<pattern id="floors" patternUnits="userSpaceOnUse" width="5" height="4"><path d="M0 1h5" stroke-width="1"/></pattern>
+<path id="gull" d="M0 0Q7-2 12 4Q15-4 24-5"/>
+</defs>
+<!-- The Peak and the eastern ridge -->
+<g opacity=".55" stroke-width="1.1">
+<path d="M4 165 38 144 66 138 92 113 99 114 125 89 143 84 162 71 185 72 192 67 220 86 244 92 271 112 316 120 344 108 377 111 401 128 436 119 458 125 480 114 502 116 530 104 556 120 575 123 600 147 633 161"/>
+<path d="M33 158 76 139 102 121 130 116 158 94 185 88 199 78M167 98 184 96 205 87 228 98 235 96 270 120M292 138 336 119 353 117 370 126M429 138 463 133 488 118M491 135 522 123 534 113 564 128"/>
+<path d="M116 111 144 87 149 88 163 75 182 74 157 85 143 101Z M506 121 530 105 534 108 523 113Z" fill="url(#shade)"/>
+</g>
+<use href="#gull" x="75" y="75"/><use href="#gull" transform="translate(103 59) scale(.7)"/><use href="#gull" transform="translate(126 68) scale(.45)"/>
+<g stroke-width="1.2"><path d="M270 58h34l7-4h18l6 4h26m-67 5h31m132 13h36l9-5h19l6 5h24m-66 5h49"/></g>
+<!-- Central waterfront -->
+<path fill="url(#windows)" d="M22 170v-13h12v-6h10v19m6 0v-24h13v-8h14v32m6 0v-41h15v41m8-1v-45h6v-8h6v8h6v45m37 0v-56h17v56m6 0v-39h7v-10h10v49m39 0v-59h19v59m33 0v-40h12v-9h9v49m9 0v-34h18v34m11 0v-27h13v27m47 0v-34h13v-9h12v43m8 0v-32h12v32m45 0v-44h15v44m7 0v-25h20v25m8 0v-39h10v7h6v32m9 0v-17h11v-7h13v24m6 0v-12h14v12"/>
+<!-- Two IFC -->
+<path d="M130 169V86l2-18 4-9v-6l4 4 4-7 4 7 4-4v7l4 9 2 17v83Z"/>
+<path d="M134 167V84l3-17m3 100V66m4 102V61m4 106V66m5 101V79m-23 13h28m-28 30h28m-28 26h28"/>
+<!-- Bank of China Tower -->
+<path d="M206 169V98l14-17 16 24v64Z M220 81V59m4 28V62m-18 36 30 35-30 36m30-64-30 28 30 36m-16-88v88"/>
+<path d="M220 121v-40l16 24Z M220 152l16-19v36Z" fill="url(#shade)"/>
+<path fill="url(#floors)" d="M266 169v-59l12-5 8 5v59Zm11-63v63m195 0v-46h22v46m-15-45v45"/>
+<!-- Central Plaza -->
+<path d="M370 169v-65l12-17V64v23l15 17v65m-27-65h27m-22-5h18m-17 8v62m7-62v62m8-62v62"/>
+<path d="M12 171H630m-579 4h250m85 0h196m-252-4q12-23 37-1m47 0 11-11 20-2 12-9 5 5 17 2 16 15" />
+<!-- Junk and sails -->
+<path fill="#000" d="M297 196q35 6 79-2l-10 9h-57Z"/>
+<path d="M334 198v-86m28 83v-55m-52 57v-46"/>
+<g fill="url(#shade)"><path d="M334 116q-22 29-20 66l37 9q-20-32-17-75Z M362 143q-10 14-13 30l22 10Z M310 154l-19 25 19 6Z"/></g>
+<path d="m329 125 5 1m-10 10 11 2m-15 9 17 3m-20 8 23 5m-24 6 28 6m-30 4 34 8m5-24 13 5m-62 0 6 2"/>
+<path d="M16 181h63m18 4h25m-60 7h86m-13-13h34m17 5h61m-18 5h42m-87 6h18m-99 6h48m13 7h91m12-8h26m-13 6h66m-36 6h53m-26 5h12m30-16h43m-20-7h36m-67-9h58m28-4h95m-72 7h19m-39 9h86m-114 9h59m-111 10h49m59-11h29m8-17h58m-22 7h26m-2-15h38"/>
+</svg>

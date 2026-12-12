@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/page-heading";
 import { cacheLife, cacheTag } from "next/cache";
 import { getBlogIndex, getBlogReadTime, type PostMeta } from "@/lib/notion";
 import { type PageObjectResponse } from "@notionhq/client";
@@ -115,9 +116,9 @@ export default async function Blogs() {
                 <BreadcrumbJsonLd
                     entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
                 />
-                <main className="w-full h-screen flex flex-col justify-center items-center">
-                    <h1>Blog</h1>
-                    <p>Coming soon...</p>
+                <main className="w-full">
+                    <PageHeading title="Blog" count={response.results.length} />
+                    <p className="py-12 text-muted-foreground">Coming soon…</p>
                 </main>
             </>
         );
@@ -133,8 +134,8 @@ export default async function Blogs() {
             <BreadcrumbJsonLd
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
             />
-            <main className="w-full max-w-2xl h-full flex flex-col justify-start items-start mx-auto pt-4 sm:pt-6 gap-9 px-1">
-                <h1 className="sr-only">Blog</h1>
+            <main className="w-full">
+                <PageHeading title="Blog" count={response.results.length} />
                 {response.results.map((item) => {
                     if (item.object !== "page" || !("properties" in item)) return;
                     const blog = item as PageObjectResponse;
@@ -159,16 +160,16 @@ export default async function Blogs() {
                             slug={slug}
                             coverPrefetchSrc={coverSrc}
                         >
-                            <div className="flex justify-between items-start gap-4">
-                                <div className="flex flex-col gap-1.5 h-full justify-center mt-1">
-                                    <h2 className="text-base font-[450] group-hover:underline text-wrap leading-snug">
+                            <div className="flex justify-between items-center gap-4 sm:gap-10 border-b py-7 sm:py-9">
+                                <div className="flex flex-col min-w-0 flex-1 gap-2 justify-center">
+                                    <h2 className="text-2xl sm:text-[2.4rem] font-display group-hover:text-primary text-wrap leading-tight">
                                         {title}
                                     </h2>
-                                    <p className="text-sm font-[350] text-foreground/70 empty:hidden">
+                                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed empty:hidden">
                                         {blog.properties.Abstract?.type === "rich_text" &&
                                             blog.properties.Abstract.rich_text[0]?.plain_text}
                                     </p>
-                                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                                    <p className="order-first flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
                                         {blog.properties["Publish Date"]?.type === "date" &&
                                             blog.properties["Publish Date"]?.date?.start}
                                         {readTimesBySlug[slug] && (
@@ -184,14 +185,14 @@ export default async function Blogs() {
                                     </p>
                                 </div>
                                 {blog.cover && coverSrc && (
-                                    <div className="min-w-28 max-w-28 sm:min-w-30 sm:max-w-30 mt-2">
+                                    <div className="w-22 sm:w-48 shrink-0 ">
                                         <Image
                                             src={coverSrc}
                                             alt={`${title} cover image`}
                                             width={160}
                                             height={90}
                                             quality={40}
-                                            className="rounded-md w-full h-auto"
+                                            className="w-full h-auto "
                                         />
                                     </div>
                                 )}

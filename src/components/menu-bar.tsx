@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
-import { scrambleThen } from "@/lib/home-text-scramble";
+import { Moon, Sun, Terminal } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
+import { Mark } from "./mark";
 import { locales, routing } from "@/i18n/routing";
 import { getLocalePath } from "@/lib/seo";
 
 const menuItems = [
     { href: "/", label: "Home" },
-    { href: "/project", label: "Project" },
+    { href: "/project", label: "Projects" },
     { href: "/blog", label: "Blog" },
 ] as const;
 const homePaths = Object.keys(locales).flatMap((locale) => [getLocalePath(locale), `/${locale}`]);
@@ -65,7 +68,7 @@ function subscribeToStoredLocale(onStoreChange: () => void): () => void {
  */
 export default function MenuBar() {
     const currentPath = usePathname();
-    const router = useRouter();
+    const { setTheme, resolvedTheme } = useTheme();
     const pathnameLocale = localeFromPathname(currentPath);
     const storedLocale = useSyncExternalStore(
         subscribeToStoredLocale,
@@ -85,69 +88,66 @@ export default function MenuBar() {
 
     if (isCliRoute) return null;
 
+    const zh = (pathnameLocale ?? storedLocale) === "zh-CN";
     return (
-        <>
-            <header
-                style={{ viewTransitionName: "site-header" }}
-                className={cn(
-                    !isHomeRoute && "fixed",
-                    "w-full top-0 px-5 box-border z-1 header transition-[top] backdrop-blur-[3px] bg-background",
-                    !isHomeRoute && "shadow-[inset_0_-1px_0_0_var(--accent)]"
-                )}
-            >
-                <div className="flex items-center justify-between py-4 h-12 max-w-244 mx-auto">
-                    <div className="flex items-center gap-4">
-                        <Link
-                            href={homeHref}
-                            transitionTypes={["to-home"]}
-                            className={`text-xl font-bold ${isHomeRoute ? "opacity-0" : "opacity-100"} transition-opacity duration-500`}
-                            id="header-name"
-                        >
-                            Chen Xiang
-                        </Link>
-                    </div>
-                    <nav className="flex items-center gap-5">
-                        {menuItems.map((item) => (
+        <header className="mx-5 sm:mx-9">
+            <div className="flex items-center justify-between max-w-270 mx-auto border-b h-17 sm:h-21">
+                <Link
+                    href={homeHref}
+                    aria-label="Chen Xiang"
+                    className="inline-flex items-center gap-2 font-semibold tracking-tight"
+                >
+                    <Mark />
+                    <span className="hidden sm:inline">Chen Xiang</span>
+                </Link>
+                <nav
+                    aria-label="Site"
+                    className="flex items-center gap-3 sm:gap-8 text-[13px] sm:text-sm"
+                >
+                    {menuItems.map(({ href, label }, i) => {
+                        const active = i === 0 ? isHomeRoute : currentPath.startsWith(href);
+                        return (
                             <Link
-                                key={item.href}
-                                href={item.href === "/" ? homeHref : item.href}
-                                transitionTypes={
-                                    item.href === "/"
-                                        ? ["to-home"]
-                                        : isHomeRoute
-                                          ? ["from-home"]
-                                          : undefined
-                                }
-                                onNavigate={
-                                    isHomeRoute && item.href !== "/"
-                                        ? (e) => {
-                                              const scope =
-                                                  document.querySelector(".home-scramble-scope");
-                                              if (!(scope instanceof Element)) return;
-                                              e.preventDefault();
-                                              scrambleThen(scope, () => {
-                                                  router.push(item.href, {
-                                                      transitionTypes: ["from-home"],
-                                                  });
-                                              });
-                                          }
-                                        : undefined
-                                }
+                                key={href}
+                                href={i === 0 ? homeHref : href}
+                                aria-current={active ? "page" : undefined}
                                 className={cn(
-                                    "flex items-center gap-1.5 text-card-foreground overflow-x-hidden",
-                                    (currentPath.startsWith(item.href) && item.href !== "/") ||
-                                        (item.href === "/" && isHomeRoute)
-                                        ? "font-[450] text-primary"
-                                        : "text-muted-foreground hover:text-primary transition-colors"
+                                    "py-2 hover:text-primary transition-colors",
+                                    active ? "text-primary font-semibold" : "text-muted-foreground"
                                 )}
                             >
-                                {item.label}
+                                {zh ? ["首页", "项目", "博客"][i] : label}
                             </Link>
-                        ))}
-                    </nav>
+                        );
+                    })}
+                </nav>
+                <div className="flex items-center gap-1 sm:gap-3">
+                    <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                        aria-label={zh ? "切换主题" : "Toggle theme"}
+                        className="cursor-pointer"
+                    >
+                        <Sun className="hidden dark:block" />
+                        <Moon className="dark:hidden" />
+                    </Button>
+                    <Button
+                        variant="outline"
+                        asChild
+                        className="h-8 px-2! shadow-none bg-transparent border-border"
+                    >
+                        <Link
+                            href={homeHref + "/cli"}
+                            aria-label={zh ? "打开终端" : "Open terminal"}
+                            transitionTypes={["to-cli"]}
+                        >
+                            <Terminal />
+                            <span className="hidden sm:inline font-mono text-xs">CLI</span>
+                        </Link>
+                    </Button>
                 </div>
-            </header>
-            {!isHomeRoute ? <div className="h-12 shrink-0" aria-hidden /> : null}
-        </>
+            </div>
+        </header>
     );
 }
