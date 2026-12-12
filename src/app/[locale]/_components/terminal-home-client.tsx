@@ -62,7 +62,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                         </div>
                         <Box label={content.systemInfo}>
                             <Cmd>$ whoami</Cmd>
-                            <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-1">
+                            <div className="pl-4 border-l-2 border-l-border pt-1">
                                 <TerminalName className={headingFont.className} />
                                 {content.locale != "en" && (
                                     <h2 className="text-[clamp(1.5rem,2vw,2.5rem)] opacity-40 leading-none">
@@ -138,10 +138,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             <Cmd>$ git log --experience</Cmd>
                             <div className="flex flex-col gap-4">
                                 {content.experience.map((e) => (
-                                    <div
-                                        key={e.commit}
-                                        className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)]"
-                                    >
+                                    <div key={e.commit} className="pl-4 border-l-2 border-l-border">
                                         <p className="text-[0.65rem] text-(--th-accent) mb-[0.15rem]">
                                             commit {e.commit}
                                         </p>

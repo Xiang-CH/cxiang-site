@@ -90,11 +90,6 @@ a.notion-table-of-contents-active-item {
         color: var(--foreground) !important;
     }
 
-    .notion-inline-code {
-        background-color: rgba(107, 105, 100, 0.257) !important;
-        color: #eb5757ea !important;
-    }
-
     .notion-blue {
         color: #88c8f9 !important;
     }
@@ -198,4 +193,9 @@ html.dark .notion-app figure button {
 }
 .notion-app .notion-page-content-inner a.notion-link {
     color: var(--primary);
+}
+
+.notion-app .notion-inline-code {
+    background-color: var(--accent) !important;
+    color: var(--foreground) !important;
 }
