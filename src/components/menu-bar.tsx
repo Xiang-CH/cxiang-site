@@ -95,24 +95,26 @@ export default function MenuBar() {
                 )}
             >
                 <div className="flex items-center h-12 max-w-215 mx-auto">
-                    {!isHomeRoute && (
-                        <Link
-                            href={homeHref}
-                            transitionTypes={["to-home"]}
-                            id="header-name"
-                            aria-label="Chen Xiang"
-                            className="inline-flex items-center"
+                    <Link
+                        href={homeHref}
+                        transitionTypes={["to-home"]}
+                        id="header-name"
+                        aria-label="Chen Xiang"
+                        inert={isHomeRoute}
+                        className={cn(
+                            "inline-flex items-center transition-opacity duration-200 ease-in-out motion-reduce:transition-none",
+                            isHomeRoute ? "opacity-0" : "opacity-100"
+                        )}
+                    >
+                        <svg
+                            viewBox="0 0 13 7"
+                            className="w-9 text-primary fill-current"
+                            aria-hidden="true"
+                            shapeRendering="crispEdges"
                         >
-                            <svg
-                                viewBox="0 0 13 7"
-                                className="w-9 text-primary fill-current"
-                                aria-hidden="true"
-                                shapeRendering="crispEdges"
-                            >
-                                <path d="M1 0h5v2H2v3h4v2H1V6H0V1h1zM7 0h2v2H7zm4 0h2v2h-2zM8 2h4v1h-1v1h1v1H8V4h1V3H8zM7 5h2v2H7zm4 0h2v2h-2z" />
-                            </svg>
-                        </Link>
-                    )}
+                            <path d="M1 0h5v2H2v3h4v2H1V6H0V1h1zM7 0h2v2H7zm4 0h2v2h-2zM8 2h4v1h-1v1h1v1H8V4h1V3H8zM7 5h2v2H7zm4 0h2v2h-2z" />
+                        </svg>
+                    </Link>
                     <nav
                         aria-label="Main"
                         className="ml-auto flex items-center gap-4 sm:gap-7 text-sm"
