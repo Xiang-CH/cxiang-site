@@ -78,10 +78,6 @@ a.notion-table-of-contents-active-item {
 }
 
 @media (prefers-color-scheme: dark) {
-    a.notion-table-of-contents-active-item {
-        color: var(--primary) !important;
-    }
-
     a.notion-table-of-contents-item {
         color: var(--muted-foreground);
     }
@@ -179,7 +175,7 @@ html.dark .notion-app figure button {
     -moz-tab-size: 2;
 }
 
-.notion-app .notion {
+.notion-app.notion {
     --bg-color: var(--background);
     --fg-color: var(--foreground);
     font-family: var(--font-noto-sans), sans-serif;

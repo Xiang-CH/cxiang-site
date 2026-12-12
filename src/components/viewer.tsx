@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useState, MouseEvent, startTransition, ViewTransition } from "react";
+import {
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+    MouseEvent,
+    startTransition,
+    ViewTransition,
+} from "react";
 import { Cross1Icon, SizeIcon, DownloadIcon } from "@radix-ui/react-icons";
 
 export function OpenViewerLink({
@@ -43,7 +51,7 @@ export function OpenViewerLink({
 }
 
 export default function Viewer() {
-    const [isVisible, setIsVisible] = useState(false);
+    const dialogRef = useRef<HTMLDialogElement>(null);
     const [viewerUrl, setViewerUrl] = useState<string | null>(null);
     const [shareName, setShareName] = useState<string | null>(null);
 
@@ -55,7 +63,6 @@ export default function Viewer() {
             startTransition(() => {
                 setViewerUrl(v);
                 setShareName(v ? vt : null);
-                setIsVisible(!!v);
             });
         };
         updateFromUrl();
@@ -69,6 +76,16 @@ export default function Viewer() {
         };
     }, []);
 
+    const isVisible = !!viewerUrl;
+
+    useLayoutEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog || !isVisible) return;
+
+        dialog.showModal();
+        return () => dialog.close();
+    }, [isVisible]);
+
     const closeViewer = () => {
         const url = new URL(window.location.href);
         url.searchParams.delete("viewer");
@@ -81,13 +98,7 @@ export default function Viewer() {
 
     const goToPage = () => {
         const page = viewerUrl?.trim();
-        const url = new URL(window.location.href);
-        url.searchParams.delete("viewer");
-        url.searchParams.delete("vt");
-        window.history.replaceState(null, "", url.toString());
-        startTransition(() => {
-            window.dispatchEvent(new Event("viewerchange"));
-        });
+        closeViewer();
         if (page) {
             window.open(page, "_blank");
         }
@@ -134,6 +145,7 @@ export default function Viewer() {
             </div>
             {isVisible && (
                 <iframe
+                    title="Project preview"
                     src={
                         viewerUrl
                             ? `${viewerUrl}${viewerUrl.endsWith(".pdf") ? "#toolbar=0" : ""}`
@@ -149,13 +161,16 @@ export default function Viewer() {
     );
 
     return (
-        <div
-            className={`fixed top-0 left-0 w-screen h-screen flex justify-center items-stretch z-9999 transition-all border-0 ${isVisible ? "" : "pointer-events-none"}`}
+        <dialog
+            ref={dialogRef}
+            aria-label="Project viewer"
+            className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-stretch justify-center border-0 bg-transparent p-0 text-foreground open:flex backdrop:bg-black/20"
+            onCancel={(event) => {
+                event.preventDefault();
+                closeViewer();
+            }}
             onClick={closeViewer}
         >
-            <div
-                className={`absolute inset-0 z-0 transition-opacity duration-150 bg-black/20 ${isVisible ? "opacity-100" : "opacity-0"}`}
-            />
             {shareName && isVisible ? (
                 <ViewTransition name={shareName} share="project-open" default="none">
                     {panel}
@@ -163,7 +178,7 @@ export default function Viewer() {
             ) : (
                 panel
             )}
-        </div>
+        </dialog>
     );
 }
 
