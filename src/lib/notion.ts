@@ -276,10 +276,12 @@ export async function getPostBySlug(slug: string): Promise<PostMeta | null> {
     );
 }
 
-export async function getSlugById(id: string, { fresh = false } = {}): Promise<string | null> {
-    if (fresh) {
-        // A webhook may arrive before the published index has been refreshed.
-        return readPostMetas(await queryBlogs()).find((post) => post.id === id)?.slug ?? null;
-    }
+export async function getSlugById(id: string): Promise<string | null> {
     return (await getBlogIndex()).byId.get(id)?.slug ?? null;
+}
+
+// Webhooks must check publication against Notion, never the pre-webhook cache.
+export async function getPublishedSlug(id: string | null, slug: string): Promise<string | null> {
+    const posts = readPostMetas(await queryBlogs());
+    return posts.find((post) => (id ? post.id === id : post.slug === slug))?.slug ?? null;
 }

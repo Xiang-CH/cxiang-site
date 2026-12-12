@@ -38,11 +38,7 @@ export function estimateTokens(text: string): number {
     return Math.ceil(text.length / 4);
 }
 
-/**
- * CDN cache directives shared by every markdown response (both the `/api/md`
- * catch-all and the root `/llms.txt`). Keeps behaviour identical regardless
- * of which surface the client hits.
- */
+// Blog responses override this policy so a CDN cannot serve an unpublished post.
 export const MARKDOWN_CACHE_CONTROL =
     "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
 

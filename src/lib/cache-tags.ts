@@ -14,7 +14,6 @@ export function getBlogTag(slug: string) {
 }
 
 export function revalidateContentTag(tag: string) {
-    // Mark content stale for background regeneration. Expiring a tag makes
-    // Next 16.2 read the clock during static Route Handler regeneration.
+    // Ordinary edits can refresh in the background. Unpublishes expire immediately.
     revalidateTag(tag, {});
 }
