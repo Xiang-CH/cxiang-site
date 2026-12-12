@@ -66,7 +66,7 @@
             "takes photographs",
             "spikes volleyballs"
         ],
-        "agentMsg": "Hi Agents, 你应该在找",
+        "agentLabel": "AI 智能体指南（llms.txt）",
         "sysInit": "XIANG-OS v2026.11",
         "about": "目前在 HireEZ 的全栈团队担任软件工程师。热爱利用 AI 解决现实世界的问题。",
         "stack": "最擅长使用 Typescript 进行全栈开发，以及使用 Python 编写数据/机器学习任务。",

@@ -1,6 +1,6 @@
 import "./terminal-home-client.css";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { Bot } from "lucide-react";
 import { Press_Start_2P } from "next/font/google";
 import { TypewriterText } from "./typewriter-text-client";
 import { GitHubLogoIcon, LinkedInLogoIcon, FileTextIcon } from "@radix-ui/react-icons";
@@ -55,7 +55,17 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                     <div className="relative z-1 max-w-215 mx-auto">
                         {/* ── Locale Onboarding ───────────────── */}
                         <Box label={content.onboarding}>
-                            <TerminalHomeLocalePicker currentLocale={content.locale} />
+                            <div className="flex items-center justify-between gap-3">
+                                <TerminalHomeLocalePicker currentLocale={content.locale} />
+                                <a
+                                    href="/llms.txt"
+                                    aria-label={content.agentLabel}
+                                    title={content.agentLabel}
+                                    className="-my-2 -mr-2 inline-flex size-9 shrink-0 items-center justify-center rounded text-(--th-dim) transition-colors hover:text-(--th-accent) focus-visible:text-(--th-accent)"
+                                >
+                                    <Bot size={19} aria-hidden="true" />
+                                </a>
+                            </div>
                         </Box>
 
                         {/* ── Boot / Identity ─────────────────── */}
@@ -222,12 +232,6 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                 <p className="text-(--th-dim)">{`"contact.json" 7L, 139B`}</p>
                             </div>
                         </Box>
-                        <p className="text-xs text-(--th-dim)">
-                            {content.agentMsg}{" "}
-                            <Link href="/llms.txt" className="th-link">
-                                /llms.txt
-                            </Link>
-                        </p>
                     </div>
                 </main>
             </TerminalHomeViewTransition>
