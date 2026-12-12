@@ -1,4 +1,4 @@
-export function DirectoryHeading({ title, count }: { title: "Projects" | "Blog"; count: number }) {
+export function DirectoryHeading({ title, count }: { title: "Project" | "Blog"; count: number }) {
     return (
         <div className="flex items-end justify-between border-b pb-5 mb-6 font-mono">
             <div>

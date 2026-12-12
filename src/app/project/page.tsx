@@ -16,8 +16,8 @@ import { ProjectCardTransition } from "./_components/project-card-transition";
 
 export const metadata: Metadata = {
     ...createPageMetadata({
-        title: "Projects",
-        socialTitle: "Projects | Chen Xiang",
+        title: "Project",
+        socialTitle: "Project | Chen Xiang",
         description:
             "Selected projects built by Chen Xiang across web, product, and creative development.",
         pathname: "/project",
@@ -36,7 +36,7 @@ export default async function Projects() {
         return (
             <>
                 <BreadcrumbJsonLd
-                    entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
+                    entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Project" }]}
                 />
                 <div className="w-full h-full flex flex-col justify-center items-center">
                     <h1>Error</h1>
@@ -52,7 +52,7 @@ export default async function Projects() {
         return (
             <>
                 <BreadcrumbJsonLd
-                    entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
+                    entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Project" }]}
                 />
                 <div className="w-full h-full flex flex-col justify-center items-center">
                     <h1>Error</h1>
@@ -64,7 +64,7 @@ export default async function Projects() {
         return (
             <>
                 <BreadcrumbJsonLd
-                    entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
+                    entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Project" }]}
                 />
                 <main className="w-full h-screen flex flex-col justify-center items-center">
                     <h1>Project</h1>
@@ -77,10 +77,10 @@ export default async function Projects() {
     return (
         <>
             <BreadcrumbJsonLd
-                entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
+                entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Project" }]}
             />
             <main className="w-full max-w-215 mx-auto py-7 sm:py-10">
-                <DirectoryHeading title="Projects" count={response.results.length} />
+                <DirectoryHeading title="Project" count={response.results.length} />
                 <div className="columns-1 sm:columns-2 gap-6">
                     {response.results.map((item) => {
                         if (item.object !== "page" || !("properties" in item)) return;
