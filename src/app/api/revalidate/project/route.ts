@@ -1,6 +1,5 @@
-import { revalidateTag } from "next/cache";
 import { type NextRequest } from "next/server";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, revalidateContentTag } from "@/lib/cache-tags";
 import { isAuthorized } from "../_auth";
 
 export async function POST(request: NextRequest) {
@@ -8,7 +7,7 @@ export async function POST(request: NextRequest) {
         return Response.json({ revalidated: false, message: "Unauthorized" }, { status: 401 });
     }
 
-    revalidateTag(CACHE_TAGS.projects, { expire: 0 });
+    revalidateContentTag(CACHE_TAGS.projects);
 
     return Response.json({
         revalidated: true,

@@ -1,7 +1,7 @@
 import { handleI18nRouting } from "./i18n/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { prefersMarkdown } from "./lib/accept";
-import { htmlPathnameFromMarkdown } from "./lib/llms";
+import { htmlPathnameFromMarkdown } from "./lib/markdown-path";
 
 /** Root-level routes that serve the same content for every locale. */
 const NON_LOCALIZED_PREFIXES = ["/blog", "/project", "/photos", "/studio"] as const;

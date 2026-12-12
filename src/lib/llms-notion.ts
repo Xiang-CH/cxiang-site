@@ -4,15 +4,8 @@ import type { PageObjectResponse } from "@notionhq/client";
 import { cacheLife, cacheTag } from "next/cache";
 import { notionPageToMarkdown } from "notion-x-to-md";
 import { CACHE_TAGS, getBlogTag } from "./cache-tags";
-import {
-    getAllPostsMeta,
-    getBlog,
-    getBlogMetadata,
-    getBlogs,
-    getPostBySlug,
-    getProjects,
-    type PostMeta,
-} from "./notion";
+import type { MarkdownResult } from "./llms";
+import { getBlog, getBlogMetadata, getBlogIndex, getPostBySlug, getProjects } from "./notion";
 import { getPhotoSet, getPhotoSetSummaries } from "./photos";
 import { formatShotRange } from "./shot-range";
 
@@ -124,12 +117,11 @@ export async function buildLlmsIndex(): Promise<string> {
     );
 
     // Errors must propagate so `"use cache"` does not memoize a failure.
-    const [blogsResp, projectsResp, photoCollections] = await Promise.all([
-        getBlogs(),
+    const [{ response: blogsResp, byId }, projectsResp, photoCollections] = await Promise.all([
+        getBlogIndex(),
         getProjects(),
         getPhotoSetSummaries(),
     ]);
-    const postMetas = await getAllPostsMeta(blogsResp);
 
     const sections: string[] = [];
 
@@ -160,7 +152,7 @@ export async function buildLlmsIndex(): Promise<string> {
         const page = item as PageObjectResponse;
         const title = readTitle(page);
         const abstract = readRichText(page, "Abstract");
-        const slug = postMetas.find((m) => m.id === page.id)?.slug ?? page.id;
+        const slug = byId.get(page.id)?.slug ?? page.id;
         const url = absMarkdownUrl(`/blog/${slug}`);
         blogLines.push(abstract ? `- [${title}](${url}): ${abstract}` : `- [${title}](${url})`);
     }
@@ -210,12 +202,11 @@ export async function buildSitemapMarkdown(): Promise<string> {
         CACHE_TAGS.photos
     );
 
-    const [blogsResp, projectsResp, photoCollections] = await Promise.all([
-        getBlogs(),
+    const [{ metas: postMetas }, projectsResp, photoCollections] = await Promise.all([
+        getBlogIndex(),
         getProjects(),
         getPhotoSetSummaries(),
     ]);
-    const postMetas = await getAllPostsMeta(blogsResp);
 
     const lines: string[] = [
         "# Sitemap",
@@ -416,8 +407,7 @@ export async function buildBlogListMarkdown(): Promise<string> {
 
     // See note in `buildProjectListMarkdown`: errors must propagate so a
     // failed fetch isn't baked into the cache under `cacheLife("max")`.
-    const response = await getBlogs();
-    const metas: PostMeta[] = await getAllPostsMeta(response);
+    const { response, byId } = await getBlogIndex();
 
     const header = `# Blog
 
@@ -441,7 +431,7 @@ ${sitemapSection}
         const title = readTitle(page);
         const abstract = readRichText(page, "Abstract");
         const date = readDate(page, "Publish Date");
-        const slug = metas.find((m) => m.id === page.id)?.slug ?? page.id;
+        const slug = byId.get(page.id)?.slug ?? page.id;
         const url = absMarkdownUrl(`/blog/${slug}`);
 
         lines.push(`## [${title}](${url})`);
@@ -457,53 +447,37 @@ ${sitemapSection}
 // /blog/[slug]
 // ---------------------------------------------------------------------------
 
-/**
- * Resolve a (possibly-previous) blog slug to its canonical slug. Returns
- * `null` when no post matches. Lets route handlers implement the same 301
- * redirect semantics as the HTML `/blog/[slug]` page without duplicating
- * Notion lookups in the cached builder.
- */
-export async function resolveCanonicalBlogSlug(slug: string): Promise<string | null> {
+export async function buildBlogMarkdown(slug: string): Promise<MarkdownResult> {
     const post = await getPostBySlug(slug);
-    return post ? post.slug : null;
+    if (!post) return { kind: "notFound" };
+    if (post.slug !== slug) return { kind: "redirect", to: `/blog/${post.slug}` };
+
+    return { kind: "ok", body: await renderBlogMarkdown(post.id, post.slug, post.title) };
 }
 
-/**
- * Build markdown for the canonical slug. Callers should resolve previous
- * slugs via {@link resolveCanonicalBlogSlug} and redirect before invoking
- * this -- doing so keeps the cache key-space free of duplicates.
- * Throws if the slug does not resolve to a post.
- */
-export async function buildBlogPostMarkdown(slug: string): Promise<string> {
+async function renderBlogMarkdown(
+    id: string,
+    slug: string,
+    fallbackTitle: string
+): Promise<string> {
     "use cache";
     cacheLife("max");
     cacheTag(getBlogTag(slug), CACHE_TAGS.llms);
 
-    const post = await getPostBySlug(slug);
-    if (!post) {
-        throw new Error(`Post not found: ${slug}`);
-    }
-
-    // Defensive: if the caller didn't resolve to the canonical slug, tag the
-    // canonical slug too so either revalidation path invalidates this entry.
-    if (post.slug !== slug) {
-        cacheTag(getBlogTag(post.slug));
-    }
-
     const [recordMap, notionPage] = await Promise.all([
-        getBlog(post.id),
-        getBlogMetadata(post.id) as Promise<PageObjectResponse>,
+        getBlog(id, slug),
+        getBlogMetadata(id, slug) as Promise<PageObjectResponse>,
     ]);
 
     const title =
-        (notionPage?.properties.Title.type === "title" &&
+        (notionPage.properties.Title?.type === "title" &&
             notionPage.properties.Title.title[0]?.plain_text) ||
-        post.title ||
+        fallbackTitle ||
         "Blog Post";
     const abstract = readRichText(notionPage, "Abstract");
     const date = readDate(notionPage, "Publish Date");
 
-    const canonical = absUrl(`/blog/${post.slug}`);
+    const canonical = absUrl(`/blog/${slug}`);
 
     // Let notion-x-to-md render the full page (including its `# Title` heading
     // for the page block) and then splice our metadata in right after the

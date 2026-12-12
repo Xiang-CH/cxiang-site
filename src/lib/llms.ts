@@ -1,7 +1,5 @@
-import { skills } from "@/app/[locale]/_components/skills";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "./seo";
-import { prefersMarkdown } from "./accept";
 
 type Messages = typeof import("../../locales/en.json");
 
@@ -33,19 +31,13 @@ export function resolveLocale(pathname: string): string {
     return routing.defaultLocale;
 }
 
-export { prefersMarkdown };
-
 export function estimateTokens(text: string): number {
     // Rough GPT-style estimate: ~4 characters per token. Good enough for
     // clients using `x-markdown-tokens` to size context windows / chunking.
     return Math.ceil(text.length / 4);
 }
 
-/**
- * CDN cache directives shared by every markdown response (both the `/api/md`
- * catch-all and the root `/llms.txt`). Keeps behaviour identical regardless
- * of which surface the client hits.
- */
+// Blog responses override this policy so a CDN cannot serve an unpublished post.
 export const MARKDOWN_CACHE_CONTROL =
     "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
 
@@ -76,17 +68,6 @@ export function markdownResponse(
     });
 }
 
-export function htmlPathnameFromMarkdown(pathname: string): string {
-    if (!pathname.endsWith(".md")) return pathname;
-    const withoutExt = pathname.slice(0, -3) || "/";
-    const defaultLocalePrefix = `/${routing.defaultLocale}`;
-    if (withoutExt === defaultLocalePrefix) return "/";
-    if (withoutExt.startsWith(`${defaultLocalePrefix}/`)) {
-        return withoutExt.slice(defaultLocalePrefix.length) || "/";
-    }
-    return withoutExt;
-}
-
 export function canonicalLinkHeaderForPath(pathname: string): string {
     return `<${absoluteUrl(pathname)}>; rel="canonical"`;
 }
@@ -107,12 +88,8 @@ export async function buildHomeMarkdown(locale: string): Promise<string> {
     const stack = m.terminal.stack;
     const contactIntro = m.terminal.contactIntro;
     const aboutLabel = m.main.about.label;
-    const skillsLabel = m.main.skills.label;
     const experienceLabel = m.main.experience.label;
     const contactLabel = m.main.contact.label;
-    const langLabel = m.main.skills.languages;
-    const fwLabel = m.main.skills.frameworks;
-    const toolsLabel = m.main.skills.tools;
     const orgs = m.main.experience.organizations;
 
     return `# ${name} (${nameSecondary})
@@ -127,17 +104,6 @@ export async function buildHomeMarkdown(locale: string): Promise<string> {
 
 ${about}
 ${stack}
-
-## ${skillsLabel}
-
-### ${langLabel}
-${skills.languages.map((l) => l.name).join(", ")}
-
-### ${fwLabel}
-${skills.frameworks.map((f) => f.name).join(", ")}
-
-### ${toolsLabel}
-${skills.tools.map((t) => t.name).join(", ")}
 
 ## ${experienceLabel}
 
@@ -231,14 +197,8 @@ export async function buildMarkdownForPath(
 
     const blogMatch = path.match(/^\/blogs?\/([^\/?#]+)$/);
     if (blogMatch) {
-        const slug = blogMatch[1];
         const mod = await import("./llms-notion");
-        const canonical = await mod.resolveCanonicalBlogSlug(slug);
-        if (!canonical) return { kind: "notFound" };
-        if (canonical !== slug) {
-            return { kind: "redirect", to: `/blog/${canonical}` };
-        }
-        return { kind: "ok", body: await mod.buildBlogPostMarkdown(canonical) };
+        return mod.buildBlogMarkdown(blogMatch[1]);
     }
 
     return { kind: "notFound" };

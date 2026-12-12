@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { MetadataRoute } from "next";
 import { type PageObjectResponse } from "@notionhq/client";
 import { cacheLife, cacheTag } from "next/cache";
@@ -40,6 +41,11 @@ function getLocaleAlternates() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    await connection();
+    return buildSitemap();
+}
+
+async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     "use cache";
     cacheLife("max");
     cacheTag(

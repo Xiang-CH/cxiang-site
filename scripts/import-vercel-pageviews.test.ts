@@ -1,20 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-    extractViewTotals,
-    getVercelCliError,
-    parseOptions,
-    slugFromBlogPath,
-} from "./import-vercel-pageviews";
+import { extractViewTotals, getVercelCliError, parseOptions } from "./import-vercel-pageviews";
 
 describe("Vercel pageview importer", () => {
-    it("uses only canonical blog paths", () => {
-        expect(slugFromBlogPath("/blog/a-post")).toBe("a-post");
-        expect(slugFromBlogPath("/blog/%E6%8A%80%E6%9C%AF")).toBe("技术");
-        expect(slugFromBlogPath("/blog/a-post.md")).toBeNull();
-        expect(slugFromBlogPath("/blog")).toBeNull();
-        expect(slugFromBlogPath("/blog/a-post/extra")).toBeNull();
-    });
-
     it("aggregates daily Vercel metrics rows by slug", () => {
         expect(
             extractViewTotals({

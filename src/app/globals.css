@@ -126,76 +126,7 @@ b {
     }
 }
 
-.invisible-at-end {
-    visibility: visible;
-}
-
-main.at-page-end .invisible-at-end {
-    visibility: hidden;
-}
-
-.fade-in {
-    overflow: hidden;
-    width: 0%;
-    animation: widthize100 0.8s 1 0.3s cubic-bezier(0.7, 0, 0.175, 1) forwards;
-    -webkit-animation: widthize100 0.8s 1 0.3s cubic-bezier(0.7, 0, 0.175, 1) forwards;
-    white-space: nowrap;
-}
-
-@keyframes bounce-down {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(25%);
-    }
-}
-
-@keyframes widthize100 {
-    0% {
-        width: 0%;
-    }
-    100% {
-        width: 100%;
-    }
-}
-@-webkit-keyframes widthize100 {
-    0% {
-        width: 0%;
-    }
-    100% {
-        width: 100%;
-    }
-}
-
-@keyframes fadeIn {
-    0% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
-    }
-}
-@-webkit-keyframes fadeIn {
-    0% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
-    }
-}
-
 /* Global transparent scrollbar track across the site */
-@supports (scrollbar-color: auto transparent) {
-    /* Firefox */
-    * {
-        scrollbar-color: auto transparent;
-        scrollbar-width: none;
-    }
-}
-
-/* Firefox */
 * {
     scrollbar-color: auto transparent;
     scrollbar-width: none;

@@ -17,18 +17,16 @@ import {
     absoluteUrl,
     getLocaleAlternateUrls,
 } from "@/lib/seo";
-import { Toaster } from "sonner";
 import SiteFooter from "@/components/site-footer";
-import HomeFontGate from "@/components/home-font-gate";
 
 const notoSans = Noto_Sans({
     variable: "--font-noto-sans",
-    subsets: ["latin-ext"],
+    subsets: ["latin"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
     variable: "--font-geist-mono",
-    subsets: ["latin-ext"],
+    subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -114,7 +112,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <HomeFontGate />
                     <ConsoleArtLogger />
                     <MenuBar />
                     <div className="px-4">
@@ -125,7 +122,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     <SiteFooter />
                     <SpeedInsights />
                     <Analytics />
-                    <Toaster />
                 </ThemeProvider>
             </body>
         </html>

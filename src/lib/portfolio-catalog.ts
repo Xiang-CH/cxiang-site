@@ -2,7 +2,7 @@ import "server-only";
 import type { PageObjectResponse } from "@notionhq/client";
 import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache-tags";
-import { getAllPostsMeta, getBlogs, getProjects, isNotionConfigured } from "@/lib/notion";
+import { getBlogIndex, getProjects, isNotionConfigured } from "@/lib/notion";
 
 export type CliProject = {
     id: string;
@@ -97,8 +97,10 @@ async function buildCliCatalog(): Promise<CliCatalog> {
     cacheLife("max");
     cacheTag(CACHE_TAGS.projects, CACHE_TAGS.blogs, CACHE_TAGS.blogSlugs);
 
-    const [blogsResponse, projectsResponse] = await Promise.all([getBlogs(), getProjects()]);
-    const postMetas = await getAllPostsMeta(blogsResponse);
+    const [{ response: blogsResponse, byId }, projectsResponse] = await Promise.all([
+        getBlogIndex(),
+        getProjects(),
+    ]);
 
     const projects = projectsResponse.results.flatMap((item) => {
         if (item.object !== "page" || !("properties" in item)) return [];
@@ -121,7 +123,7 @@ async function buildCliCatalog(): Promise<CliCatalog> {
         if (item.object !== "page" || !("properties" in item)) return [];
 
         const page = item as PageObjectResponse;
-        const meta = postMetas.find((post) => post.id === page.id);
+        const meta = byId.get(page.id);
         return [
             {
                 id: page.id,

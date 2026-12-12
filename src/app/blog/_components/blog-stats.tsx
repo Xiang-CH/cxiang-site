@@ -1,13 +1,9 @@
 "use client";
 
-import { Eye, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-    formatBlogLikeCount,
-    formatBlogViewCount,
-    getBlogViewCountLabel,
-} from "@/lib/blog-stats-format";
+import { formatBlogLikeCount } from "@/lib/blog-stats-format";
 
 type PublicBlogStats = {
     views: number;
