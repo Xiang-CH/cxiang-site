@@ -68,8 +68,8 @@
         ],
         "agentLabel": "AI 智能体指南（llms.txt）",
         "sysInit": "XIANG-OS v2026.11",
-        "about": "目前在 HireEZ 的全栈团队担任软件工程师。热爱利用 AI 解决现实世界的问题。",
-        "stack": "最擅长使用 Typescript 进行全栈开发，以及使用 Python 编写数据/机器学习任务。",
+        "about": "我是 HireEZ 的软件工程师，正在用 EZ Agent 重构整个招聘流程。",
+        "stack": "我喜欢让一群 AI 智能体分工协作，一起规划、实现并验证方案，用简洁优雅的方式解决实际问题。",
         "contactIntro": "欢迎通过以下方式联系我。",
         "cli": {
             "launcher": "打开交互式 CLI",

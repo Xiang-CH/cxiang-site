@@ -149,7 +149,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                     key={i}
                                     className={`text-[clamp(0.85rem,1.8vw,0.97rem)] leading-[1.6] text-(--th-text)${i > 0 ? " mt-4" : ""}`}
                                 >
-                                    {content.locale === "en" ? linkIntro(line) : line}
+                                    {linkIntro(line)}
                                 </p>
                             ))}
                             <p className="text-[clamp(0.85rem,1.8vw,0.97rem)] leading-[1.6] text-(--th-text) mt-4">
