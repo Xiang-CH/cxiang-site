@@ -119,32 +119,42 @@ a.notion-table-of-contents-active-item {
     }
 }
 
-@media (width >= 1000px) {
-    /* Match the header's 860px content area plus its two 16px gutters. */
-    .notion-app .notion-full-page {
-        width: 55.75rem;
-        padding-inline: 1rem;
-    }
+/* Keep the article aligned with the header, including its 16px gutters. */
+.notion-app .notion-full-page {
+    width: 100%;
+    max-width: 55.75rem;
+    padding-inline: 1rem;
+}
 
+.notion-app .notion-page-content-has-aside {
+    width: 100%;
+    flex-direction: column;
+}
+
+.notion-app .notion-page-content-has-aside .notion-page-content-inner {
+    --notion-max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* The right margin must fit the gap, sidebar and outer gutter. */
+@media (width >= 85rem) {
     .notion-app .notion-page-content-has-aside {
         display: grid;
-        width: 100%;
-        grid-template-columns: minmax(0, 1fr) 11.75rem;
-        gap: 2rem;
-    }
-
-    .notion-app .notion-page-content-has-aside .notion-page-content-inner {
-        --notion-max-width: 40rem;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
+        grid-template-columns: 100% 13rem;
+        gap: 1.5rem;
     }
 }
 
-@media (width < 1000px) {
+@media (width < 85rem) {
     .notion-app .notion-aside {
+        position: static;
+        order: -1;
+        flex: none;
         flex-flow: row wrap;
         max-width: 100%;
+        margin-bottom: 1rem;
     }
 
     .notion-app .notion-aside-table-of-contents {
