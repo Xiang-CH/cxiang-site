@@ -18,7 +18,7 @@ export default function SiteFooter() {
 
     return (
         <footer className="my-6 flex items-center justify-center px-4 pb-[env(safe-area-inset-bottom)]">
-            <div className="text-xs text-muted-foreground w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-215 border-t pt-5 font-mono">
+            <div className="text-xs text-muted-foreground w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-215 pt-5 font-mono">
                 <span>{"©"} 2026 Chen Xiang</span>
                 <span aria-hidden="true" className="hidden sm:inline">
                     |

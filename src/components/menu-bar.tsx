@@ -10,7 +10,7 @@ import { getLocalePath } from "@/lib/seo";
 
 const menuItems = [
     { href: "/", label: "Home" },
-    { href: "/project", label: "Projects" },
+    { href: "/project", label: "Project" },
     { href: "/blog", label: "Blog" },
 ] as const;
 const homePaths = Object.keys(locales).flatMap((locale) => [getLocalePath(locale), `/${locale}`]);
@@ -94,13 +94,13 @@ export default function MenuBar() {
                     "w-full top-0 px-4 z-10 header transition-[top] bg-background font-mono"
                 )}
             >
-                <div className="flex items-center justify-between h-14 max-w-215 mx-auto border-b">
+                <div className="flex items-center justify-between h-14 max-w-215 mx-auto">
                     <Link
                         href={homeHref}
                         transitionTypes={["to-home"]}
                         id="header-name"
                         aria-label="Chen Xiang"
-                        className="inline-flex items-center gap-2 font-semibold"
+                        className="inline-flex items-center"
                     >
                         <svg
                             viewBox="0 0 13 7"
@@ -110,7 +110,6 @@ export default function MenuBar() {
                         >
                             <path d="M1 0h5v2H2v3h4v2H1V6H0V1h1zM7 0h2v2H7zm4 0h2v2h-2zM8 2h4v1h-1v1h1v1H8V4h1V3H8zM7 5h2v2H7zm4 0h2v2h-2z" />
                         </svg>
-                        <span className="hidden sm:inline">Chen Xiang</span>
                     </Link>
                     <nav aria-label="Main" className="flex items-center gap-4 sm:gap-7 text-sm">
                         {menuItems.map((item) => (
@@ -148,7 +147,7 @@ export default function MenuBar() {
                                         ? "page"
                                         : undefined
                                 }
-                                className="inline-flex items-center h-14 border-b-2 border-transparent text-muted-foreground hover:text-primary aria-[current=page]:border-primary aria-[current=page]:font-bold aria-[current=page]:text-primary"
+                                className="inline-flex items-center h-14 text-muted-foreground hover:text-foreground aria-[current=page]:font-bold"
                             >
                                 {item.label}
                             </Link>

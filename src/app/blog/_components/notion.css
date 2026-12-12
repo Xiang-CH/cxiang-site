@@ -180,7 +180,10 @@ html.dark .notion-app figure button {
     --fg-color: var(--foreground);
     font-family: var(--font-noto-sans), sans-serif;
 }
-.notion-app :is(.notion-title, .notion-h, .notion-published-date, .notion-aside) {
+.notion-app :is(.notion-title, .notion-h) {
+    font-family: var(--font-noto-sans), sans-serif;
+}
+.notion-app :is(.notion-published-date, .notion-aside) {
     font-family: var(--font-geist-mono), monospace;
 }
 .notion-app .notion-published-date {

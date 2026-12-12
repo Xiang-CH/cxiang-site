@@ -82,7 +82,7 @@ b {
 }
 
 .dark {
-    --background: #131312;
+    --background: #0e0e0d;
     --bg-color: var(--background) !important;
     --foreground: #e7e6e2;
     --card: #191918;
