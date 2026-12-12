@@ -69,7 +69,7 @@
 }
 
 a.notion-table-of-contents-active-item {
-    color: #3c59a8 !important;
+    color: var(--primary) !important;
     font-weight: 500 !important;
 }
 
@@ -77,9 +77,9 @@ a.notion-table-of-contents-active-item {
     margin-bottom: 1rem !important;
 }
 
-@media (prefers-color-scheme: dark) {
+html.dark {
     a.notion-table-of-contents-active-item {
-        color: #afc0ee !important;
+        color: var(--primary) !important;
     }
 
     a.notion-table-of-contents-item {
@@ -100,7 +100,7 @@ a.notion-table-of-contents-active-item {
     }
 
     .notion-link {
-        color: #b7d6f4 !important;
+        color: var(--primary) !important;
         text-decoration: underline !important;
     }
 
@@ -182,4 +182,29 @@ html.dark .notion-app figure button {
 .notion-page code {
     tab-size: 2;
     -moz-tab-size: 2;
+}
+
+.notion-app,
+.notion-app .notion {
+    --bg-color: var(--background);
+    --fg-color: var(--foreground);
+    color: var(--foreground);
+    font-family: var(--font-noto-sans), sans-serif;
+}
+.notion-app .notion-title {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: clamp(1.7rem, 4vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -0.025em;
+}
+.notion-app .notion-published-date,
+.notion-app .notion-h {
+    font-family: var(--font-geist-mono), monospace;
+}
+.notion-app .notion-link {
+    color: var(--primary) !important;
+}
+.notion-app .notion-page-content-inner {
+    line-height: 1.8;
 }

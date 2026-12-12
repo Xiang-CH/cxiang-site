@@ -67,7 +67,7 @@ export function TerminalName({ className }: { className: string }) {
         <h1
             ref={heading}
             aria-label={name}
-            className={`inline-block text-left text-[3rem] tracking-tighter leading-none scale-y-115 uppercase ${className}`}
+            className={`inline-block text-left text-[clamp(2.4rem,12.25vw,3rem)] tracking-tighter leading-none scale-y-115 uppercase ${className}`}
         >
             {name.split(" ").map((word, index) => (
                 <Fragment key={word}>
