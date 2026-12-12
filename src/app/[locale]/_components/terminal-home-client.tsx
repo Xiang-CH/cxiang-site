@@ -2,7 +2,6 @@ import "./terminal-home-client.css";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Press_Start_2P } from "next/font/google";
-import { skills } from "./skills";
 import { TypewriterText } from "./typewriter-text-client";
 import { GitHubLogoIcon, LinkedInLogoIcon, FileTextIcon } from "@radix-ui/react-icons";
 import XTwitterIcon from "@/components/icons/twitter-icon";
@@ -168,49 +167,6 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                         <p className="text-[0.72rem] text-(--th-dim) mt-[0.15rem]">
                                             {e.period}
                                         </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </Box>
-
-                        {/* ── Skills ───────────────────────────── */}
-                        <Box label={content.sectionLabels.skills}>
-                            <Cmd>$ ls ./skills/</Cmd>
-                            <div className="flex flex-col gap-4">
-                                {[
-                                    {
-                                        label: content.skillLabels.languages,
-                                        items: skills.languages,
-                                    },
-                                    {
-                                        label: content.skillLabels.frameworks,
-                                        items: skills.frameworks,
-                                    },
-                                    { label: content.skillLabels.tools, items: skills.tools },
-                                ].map((s) => (
-                                    <div key={s.label}>
-                                        <p className="flex items-center gap-2 text-[0.75rem] text-(--th-dim) mb-[0.4rem]">
-                                            <span className="text-(--th-accent) select-none">
-                                                ◇
-                                            </span>
-                                            {s.label}/
-                                        </p>
-                                        <div className="flex">
-                                            <div className="ml-[0.2rem] pl-5 border-l border-(--th-border)" />
-                                            <div className="flex flex-wrap">
-                                                {s.items.map((sk) => (
-                                                    <a
-                                                        key={sk.name}
-                                                        href={sk.href}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="th-skill"
-                                                    >
-                                                        {sk.name}
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        </div>
                                     </div>
                                 ))}
                             </div>

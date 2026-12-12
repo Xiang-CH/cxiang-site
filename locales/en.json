@@ -15,7 +15,6 @@
             "label": "About"
         },
         "skills": {
-            "label": "My Stack",
             "languages": "Programming Languages",
             "frameworks": "Frameworks & Libraries",
             "tools": "Tools & Platforms"

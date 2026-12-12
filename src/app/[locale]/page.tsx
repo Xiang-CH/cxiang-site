@@ -60,14 +60,8 @@ export default async function Home({ params }: Props) {
         stack: t("terminal.stack"),
         sectionLabels: {
             about: t("main.about.label"),
-            skills: t("main.skills.label"),
             experience: t("main.experience.label"),
             contact: t("main.contact.label"),
-        },
-        skillLabels: {
-            languages: t("main.skills.languages"),
-            frameworks: t("main.skills.frameworks"),
-            tools: t("main.skills.tools"),
         },
         experience: orgs.map((o) => ({
             role: o.position,

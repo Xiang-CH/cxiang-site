@@ -15,7 +15,6 @@
             "label": "关于"
         },
         "skills": {
-            "label": "技能",
             "languages": "编程语言",
             "frameworks": "框架和库",
             "tools": "工具和平台"

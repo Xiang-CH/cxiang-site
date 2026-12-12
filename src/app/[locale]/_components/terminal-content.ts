@@ -18,14 +18,8 @@ export type TerminalContent = {
     stack: string;
     sectionLabels: {
         about: string;
-        skills: string;
         experience: string;
         contact: string;
-    };
-    skillLabels: {
-        languages: string;
-        frameworks: string;
-        tools: string;
     };
     experience: Array<{
         role: string;

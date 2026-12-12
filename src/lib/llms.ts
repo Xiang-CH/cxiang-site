@@ -1,4 +1,3 @@
-import { skills } from "@/app/[locale]/_components/skills";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "./seo";
 
@@ -89,12 +88,8 @@ export async function buildHomeMarkdown(locale: string): Promise<string> {
     const stack = m.terminal.stack;
     const contactIntro = m.terminal.contactIntro;
     const aboutLabel = m.main.about.label;
-    const skillsLabel = m.main.skills.label;
     const experienceLabel = m.main.experience.label;
     const contactLabel = m.main.contact.label;
-    const langLabel = m.main.skills.languages;
-    const fwLabel = m.main.skills.frameworks;
-    const toolsLabel = m.main.skills.tools;
     const orgs = m.main.experience.organizations;
 
     return `# ${name} (${nameSecondary})
@@ -109,17 +104,6 @@ export async function buildHomeMarkdown(locale: string): Promise<string> {
 
 ${about}
 ${stack}
-
-## ${skillsLabel}
-
-### ${langLabel}
-${skills.languages.map((l) => l.name).join(", ")}
-
-### ${fwLabel}
-${skills.frameworks.map((f) => f.name).join(", ")}
-
-### ${toolsLabel}
-${skills.tools.map((t) => t.name).join(", ")}
 
 ## ${experienceLabel}
 

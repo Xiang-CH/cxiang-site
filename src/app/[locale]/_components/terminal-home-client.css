@@ -52,24 +52,6 @@
     --th-link-ul: rgba(23, 32, 22, 0.28);
 }
 
-.th-skill {
-    display: inline-block;
-    border: 1px solid var(--th-border);
-    padding: 0.15em 0.5em;
-    font-size: 0.75rem;
-    margin: 0.15em;
-    transition: all 0.15s;
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-}
-
-.th-skill:hover {
-    border-color: var(--th-bright);
-    background: var(--th-skill-hover);
-    color: var(--th-bright);
-}
-
 .th-link {
     color: var(--th-bright);
     text-decoration: none;
