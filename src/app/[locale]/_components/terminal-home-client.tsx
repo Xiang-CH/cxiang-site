@@ -51,16 +51,18 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
     return (
         <div className="terminal-page">
             <TerminalHomeViewTransition>
-                <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-2 pb-4">
+                <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-6 pb-4">
                     <div className="relative z-1 max-w-215 mx-auto">
-                        <div className="flex flex-wrap justify-between items-center gap-2 mb-6 mt-3">
-                            <p className="flex items-center gap-2 text-xs text-(--th-dim)">
-                                <span aria-hidden="true" className="size-2 bg-primary" />
+                        {/* ── Locale Onboarding ───────────────── */}
+                        <Box label={content.onboarding}>
+                            <TerminalHomeLocalePicker currentLocale={content.locale} />
+                        </Box>
+
+                        {/* ── Boot / Identity ─────────────────── */}
+                        <Box label={content.systemInfo}>
+                            <p className="text-[0.7rem] text-(--th-dim) mb-[0.4rem]">
                                 {content.sysInit}
                             </p>
-                            <TerminalHomeLocalePicker currentLocale={content.locale} />
-                        </div>
-                        <Box label={content.systemInfo}>
                             <Cmd>$ whoami</Cmd>
                             <div className="pl-4 border-l-2 border-l-border pt-1">
                                 <TerminalName className={headingFont.className} />
