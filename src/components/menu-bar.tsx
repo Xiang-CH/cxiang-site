@@ -11,6 +11,7 @@ import { getLocalePath } from "@/lib/seo";
 const menuItems = [
     { href: "/", label: "Home" },
     { href: "/project", label: "Project" },
+    { href: "/photos", label: "Photos" },
     { href: "/blog", label: "Blog" },
 ] as const;
 const homePaths = Object.keys(locales).flatMap((locale) => [getLocalePath(locale), `/${locale}`]);

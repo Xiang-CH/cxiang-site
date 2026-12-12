@@ -4,6 +4,8 @@ import { type PageObjectResponse } from "@notionhq/client";
 import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import { getAllPostsMeta, getProjects } from "@/lib/notion";
+import { getPhotoSetSummaries } from "@/lib/photos";
+import { getShotMonthStart } from "@/lib/shot-range";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, getLocaleAlternateUrls, getLocalePath } from "@/lib/seo";
 
@@ -46,14 +48,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     "use cache";
     cacheLife("max");
-    cacheTag(CACHE_TAGS.sitemap, CACHE_TAGS.blogs, CACHE_TAGS.blogSlugs, CACHE_TAGS.projects);
-    const [postsResult, projectsResult] = await Promise.allSettled([
+    cacheTag(
+        CACHE_TAGS.sitemap,
+        CACHE_TAGS.blogs,
+        CACHE_TAGS.blogSlugs,
+        CACHE_TAGS.projects,
+        CACHE_TAGS.photos
+    );
+    const [postsResult, projectsResult, photosResult] = await Promise.allSettled([
         getAllPostsMeta(),
         getProjects(),
+        getPhotoSetSummaries(),
     ]);
 
     const posts = postsResult.status === "fulfilled" ? postsResult.value : [];
     const projects = projectsResult.status === "fulfilled" ? projectsResult.value.results : [];
+    const photoSets = photosResult.status === "fulfilled" ? photosResult.value : [];
 
     const blogLastModified = latestDate(posts.map((post) => post.date));
     const projectLastModified = latestDate(
@@ -63,7 +73,12 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
                 : []
         )
     );
-    const siteLastModified = latestDate([blogLastModified, projectLastModified]);
+    const photosLastModified = latestDate(photoSets.map((set) => getShotMonthStart(set)));
+    const siteLastModified = latestDate([
+        blogLastModified,
+        projectLastModified,
+        photosLastModified,
+    ]);
     const homeAlternates = getLocaleAlternates();
 
     const sitemapEntries: MetadataRoute.Sitemap = [
@@ -88,10 +103,22 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: "monthly" as const,
             priority: 0.8,
         },
+        {
+            url: absoluteUrl("/photos"),
+            lastModified: photosLastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+        },
         ...posts.map((post) => ({
             url: absoluteUrl(`/blog/${post.slug}`),
             lastModified: toValidDate(post.date),
             changeFrequency: "never" as const,
+            priority: 0.7,
+        })),
+        ...photoSets.map((set) => ({
+            url: absoluteUrl(`/photos/${set.slug}`),
+            lastModified: toValidDate(getShotMonthStart(set)),
+            changeFrequency: "monthly" as const,
             priority: 0.7,
         })),
     ];
