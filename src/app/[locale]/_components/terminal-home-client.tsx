@@ -53,24 +53,16 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
             <TerminalHomeViewTransition>
                 <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-2 pb-4">
                     <div className="relative z-1 max-w-215 mx-auto">
-                        {/* ── Locale Onboarding ───────────────── */}
-                        <Box label={content.onboarding}>
-                            <TerminalHomeLocalePicker currentLocale={content.locale} />
-                        </Box>
-
-                        {/* ── Boot / Identity ─────────────────── */}
-                        <Box label={content.systemInfo}>
-                            <p className="text-[0.7rem] text-(--th-dim) mb-[0.4rem]">
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-6 mt-3">
+                            <p className="flex items-center gap-2 text-xs text-(--th-dim)">
+                                <span aria-hidden="true" className="size-2 bg-primary" />
                                 {content.sysInit}
                             </p>
-                            <p className="text-[0.7rem] text-(--th-dim) mb-[0.4rem]">
-                                {content.agentMsg}{" "}
-                                <Link href="/llms.txt" className="text-(--th-dim)! th-link">
-                                    /llms.txt
-                                </Link>
-                            </p>
+                            <TerminalHomeLocalePicker currentLocale={content.locale} />
+                        </div>
+                        <Box label={content.systemInfo}>
                             <Cmd>$ whoami</Cmd>
-                            <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-3">
+                            <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-1">
                                 <TerminalName className={headingFont.className} />
                                 {content.locale != "en" && (
                                     <h2 className="text-[clamp(1.5rem,2vw,2.5rem)] opacity-40 leading-none">
@@ -231,6 +223,12 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                 <p className="text-(--th-dim)">{`"contact.json" 7L, 139B`}</p>
                             </div>
                         </Box>
+                        <p className="text-xs text-(--th-dim)">
+                            {content.agentMsg}{" "}
+                            <Link href="/llms.txt" className="th-link">
+                                /llms.txt
+                            </Link>
+                        </p>
                     </div>
                 </main>
             </TerminalHomeViewTransition>

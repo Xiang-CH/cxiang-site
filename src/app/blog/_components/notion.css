@@ -69,7 +69,7 @@
 }
 
 a.notion-table-of-contents-active-item {
-    color: #3c59a8 !important;
+    color: var(--primary) !important;
     font-weight: 500 !important;
 }
 
@@ -79,11 +79,11 @@ a.notion-table-of-contents-active-item {
 
 @media (prefers-color-scheme: dark) {
     a.notion-table-of-contents-active-item {
-        color: #afc0ee !important;
+        color: var(--primary) !important;
     }
 
     a.notion-table-of-contents-item {
-        color: #bcbec5;
+        color: var(--muted-foreground);
     }
 
     .notion {
@@ -100,7 +100,7 @@ a.notion-table-of-contents-active-item {
     }
 
     .notion-link {
-        color: #b7d6f4 !important;
+        color: var(--primary) !important;
         text-decoration: underline !important;
     }
 
@@ -182,4 +182,20 @@ html.dark .notion-app figure button {
 .notion-page code {
     tab-size: 2;
     -moz-tab-size: 2;
+}
+
+.notion-app .notion {
+    --bg-color: var(--background);
+    --fg-color: var(--foreground);
+    font-family: var(--font-noto-sans), sans-serif;
+}
+.notion-app :is(.notion-title, .notion-h, .notion-published-date, .notion-aside) {
+    font-family: var(--font-geist-mono), monospace;
+}
+.notion-app .notion-published-date {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+.notion-app .notion-page-content-inner a.notion-link {
+    color: var(--primary);
 }

@@ -1,3 +1,4 @@
+import { DirectoryHeading } from "@/components/directory-heading";
 import { cacheLife, cacheTag } from "next/cache";
 import { getProjects } from "@/lib/notion";
 import { type PageObjectResponse } from "@notionhq/client";
@@ -78,9 +79,9 @@ export default async function Projects() {
             <BreadcrumbJsonLd
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
             />
-            <main className="w-full max-w-md sm:max-w-3xl lg:max-w-5xl h-full py-6 mx-auto">
-                <h1 className="sr-only">Projects</h1>
-                <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+            <main className="w-full max-w-215 mx-auto py-7 sm:py-10">
+                <DirectoryHeading title="Projects" count={response.results.length} />
+                <div className="columns-1 sm:columns-2 gap-6">
                     {response.results.map((item) => {
                         if (item.object !== "page" || !("properties" in item)) return;
                         const project = item as PageObjectResponse;
@@ -103,7 +104,7 @@ export default async function Projects() {
 
                         return (
                             <div
-                                className="flex flex-col break-inside-avoid mb-6 border rounded-xl pb-2.5 gap-2 bg-neutral-50/40 dark:bg-neutral-900"
+                                className="flex flex-col break-inside-avoid mb-6 border pb-4 gap-2 bg-card transition-colors hover:border-primary focus-within:border-primary"
                                 key={project.id}
                             >
                                 {redirect ? (
@@ -125,7 +126,7 @@ export default async function Projects() {
                                 <div className="flex px-3.5 gap-1 mt-1">
                                     {project.properties.Repo.type === "url" &&
                                         project.properties.Repo.url && (
-                                            <Badge className="py-0.5 px-1.5 rounded-xl">
+                                            <Badge className="py-0.5 px-1.5 rounded-none bg-accent text-primary font-mono">
                                                 <Link
                                                     href={project.properties.Repo.url}
                                                     className="flex items-center hover:underline text-xs"
@@ -139,7 +140,7 @@ export default async function Projects() {
 
                                     {project.properties["Landing Page"].type === "url" &&
                                         project.properties["Landing Page"].url && (
-                                            <Badge className="py-0.5 px-1.5 rounded-xl bg-neutral-600 dark:bg-neutral-700 text-white">
+                                            <Badge className="py-0.5 px-1.5 rounded-none bg-accent text-primary font-mono">
                                                 <Link
                                                     href={project.properties["Landing Page"].url}
                                                     className="flex items-center hover:underline text-xs "
@@ -169,7 +170,7 @@ const ProjectContent = ({ project }: { project: PageObjectResponse }) => {
     return (
         <>
             {project.cover && (
-                <div className="overflow-hidden rounded-t-xl bg-gray-100 dark:bg-neutral-900">
+                <div className="overflow-hidden bg-muted">
                     <Image
                         src={
                             project.cover?.type === "external"
@@ -199,10 +200,10 @@ const ProjectContent = ({ project }: { project: PageObjectResponse }) => {
                 </div>
             )}
             <div className="flex flex-col gap-1 px-4 pt-2 border-t">
-                <h2 className="text-base font-[450] group-hover:underline wrap-break-word">
+                <h2 className="font-mono text-base font-semibold group-hover:text-primary group-hover:underline wrap-break-word">
                     {title}
                 </h2>
-                <p className="text-sm font-[350] text-foreground/70">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                     {project.properties.Abstract?.type === "rich_text" &&
                         project.properties.Abstract.rich_text[0]?.plain_text}
                 </p>

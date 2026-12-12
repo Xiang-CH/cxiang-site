@@ -32,6 +32,7 @@ export function TerminalHomeLocalePicker({ currentLocale }: { currentLocale: str
                     <button
                         key={code}
                         type="button"
+                        aria-pressed={isActive}
                         disabled={isPending}
                         aria-busy={!isActive && isPending}
                         onClick={(event) => {
@@ -55,7 +56,7 @@ export function TerminalHomeLocalePicker({ currentLocale }: { currentLocale: str
                                 });
                             });
                         }}
-                        className={`no-underline text-[0.88rem] transition-[color,border-color] duration-150 border-b bg-transparent cursor-pointer font-inherit ${
+                        className={`no-underline text-xs py-2 transition-[color,border-color] duration-150 border-b bg-transparent cursor-pointer font-inherit ${
                             isActive
                                 ? "text-(--th-text) font-bold border-b-(--th-accent)"
                                 : "text-(--th-dim) font-normal border-b-(--th-link-ul)"

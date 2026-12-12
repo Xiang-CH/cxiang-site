@@ -114,7 +114,7 @@ export default function Viewer() {
 
     const panel = (
         <div
-            className={`max-h-dvh relative z-10 rounded-2xl border border-gray-300 dark:border-neutral-700 shadow-lg shadow-gray-400/10 dark:shadow-gray-900/50 overflow-auto m-1 md:m-6 flex flex-col w-full max-w-280 ${isVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"} transition-all duration-200`}
+            className={`max-h-dvh relative z-10 rounded-sm border border-border shadow-lg shadow-gray-400/10 dark:shadow-gray-900/50 overflow-auto m-1 md:m-6 flex flex-col w-full max-w-280 ${isVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"} transition-all duration-200`}
         >
             <div
                 className="flex w-full justify-end  bg-accent border-b"
@@ -179,7 +179,7 @@ function ViewerButton({
     return (
         <button
             onClick={onClickFunction}
-            className="hover:pointer-cursor hover:bg-gray-200 dark:hover:bg-gray-700 px-2 py-2.5 transition-colors"
+            className="hover:pointer-cursor hover:bg-background hover:text-primary px-2 py-2.5 transition-colors"
             aria-label={ariaLabel}
         >
             {children}

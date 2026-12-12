@@ -48,20 +48,20 @@ b {
 
 :root {
     --radius: 0.625rem;
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card: #fffefa;
+    --card-foreground: #211b13;
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.2 0 none / 0.95);
+    --primary: #835511;
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
+    --muted: #f1ebde;
+    --muted-foreground: #696052;
+    --accent: #f1ebde;
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
+    --border: #d8d1c3;
     --input: oklch(0.922 0 0);
     --ring: oklch(0.708 0 0);
     --chart-1: oklch(0.646 0.222 41.116);
@@ -77,29 +77,28 @@ b {
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: #faf9f5;
+    --foreground: #372f25;
 }
 
 .dark {
-    /* --background: oklch(0.21 0 none); */
-    --background: oklch(0.16 0 none);
+    --background: #191814;
     --bg-color: oklch(0.16 0 none) !important;
-    --foreground: oklch(0.99 0 none / 0.88);
-    --card: oklch(0.24 0 none);
-    --card-foreground: oklch(0.985 0 0);
+    --foreground: #e1dcd2;
+    --card: #201e19;
+    --card-foreground: #f8f4eb;
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.92 0 none / 0.97);
+    --primary: #e4ba70;
     --primary-foreground: oklch(0.205 0 0);
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
+    --muted: #302c23;
+    --muted-foreground: #b5ac9c;
+    --accent: #302c23;
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
+    --border: #494438;
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
     --chart-1: oklch(0.488 0.243 264.376);
@@ -118,6 +117,10 @@ b {
 }
 
 @layer base {
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+    }
     * {
         @apply border-border outline-ring/50;
     }

@@ -10,7 +10,7 @@ import { getLocalePath } from "@/lib/seo";
 
 const menuItems = [
     { href: "/", label: "Home" },
-    { href: "/project", label: "Project" },
+    { href: "/project", label: "Projects" },
     { href: "/blog", label: "Blog" },
 ] as const;
 const homePaths = Object.keys(locales).flatMap((locale) => [getLocalePath(locale), `/${locale}`]);
@@ -91,22 +91,28 @@ export default function MenuBar() {
                 style={{ viewTransitionName: "site-header" }}
                 className={cn(
                     !isHomeRoute && "fixed",
-                    "w-full top-0 px-5 box-border z-1 header transition-[top] backdrop-blur-[3px] bg-background",
-                    !isHomeRoute && "shadow-[inset_0_-1px_0_0_var(--accent)]"
+                    "w-full top-0 px-4 z-10 header transition-[top] bg-background font-mono"
                 )}
             >
-                <div className="flex items-center justify-between py-4 h-12 max-w-244 mx-auto">
-                    <div className="flex items-center gap-4">
-                        <Link
-                            href={homeHref}
-                            transitionTypes={["to-home"]}
-                            className={`text-xl font-bold ${isHomeRoute ? "opacity-0" : "opacity-100"} transition-opacity duration-500`}
-                            id="header-name"
+                <div className="flex items-center justify-between h-14 max-w-215 mx-auto border-b">
+                    <Link
+                        href={homeHref}
+                        transitionTypes={["to-home"]}
+                        id="header-name"
+                        aria-label="Chen Xiang"
+                        className="inline-flex items-center gap-2 font-semibold"
+                    >
+                        <svg
+                            viewBox="0 0 13 7"
+                            className="w-9 text-primary fill-current"
+                            aria-hidden="true"
+                            shapeRendering="crispEdges"
                         >
-                            Chen Xiang
-                        </Link>
-                    </div>
-                    <nav className="flex items-center gap-5">
+                            <path d="M1 0h5v2H2v3h4v2H1V6H0V1h1zM7 0h2v2H7zm4 0h2v2h-2zM8 2h4v1h-1v1h1v1H8V4h1V3H8zM7 5h2v2H7zm4 0h2v2h-2z" />
+                        </svg>
+                        <span className="hidden sm:inline">Chen Xiang</span>
+                    </Link>
+                    <nav aria-label="Main" className="flex items-center gap-4 sm:gap-7 text-sm">
                         {menuItems.map((item) => (
                             <Link
                                 key={item.href}
@@ -133,13 +139,16 @@ export default function MenuBar() {
                                           }
                                         : undefined
                                 }
-                                className={cn(
-                                    "flex items-center gap-1.5 text-card-foreground overflow-x-hidden",
-                                    (currentPath.startsWith(item.href) && item.href !== "/") ||
-                                        (item.href === "/" && isHomeRoute)
-                                        ? "font-[450] text-primary"
-                                        : "text-muted-foreground hover:text-primary transition-colors"
-                                )}
+                                aria-current={
+                                    (
+                                        item.href === "/"
+                                            ? isHomeRoute
+                                            : currentPath.startsWith(item.href)
+                                    )
+                                        ? "page"
+                                        : undefined
+                                }
+                                className="inline-flex items-center h-14 border-b-2 border-transparent text-muted-foreground hover:text-primary aria-[current=page]:border-primary aria-[current=page]:font-bold aria-[current=page]:text-primary"
                             >
                                 {item.label}
                             </Link>
@@ -147,7 +156,7 @@ export default function MenuBar() {
                     </nav>
                 </div>
             </header>
-            {!isHomeRoute ? <div className="h-12 shrink-0" aria-hidden /> : null}
+            {!isHomeRoute ? <div className="h-14 shrink-0" aria-hidden /> : null}
         </>
     );
 }

@@ -1,3 +1,4 @@
+import { DirectoryHeading } from "@/components/directory-heading";
 import { cacheLife, cacheTag } from "next/cache";
 import { getBlogIndex, getBlogReadTime, type PostMeta } from "@/lib/notion";
 import { type PageObjectResponse } from "@notionhq/client";
@@ -133,8 +134,8 @@ export default async function Blogs() {
             <BreadcrumbJsonLd
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
             />
-            <main className="w-full max-w-2xl h-full flex flex-col justify-start items-start mx-auto pt-4 sm:pt-6 gap-9 px-1">
-                <h1 className="sr-only">Blog</h1>
+            <main className="w-full max-w-215 mx-auto py-7 sm:py-10">
+                <DirectoryHeading title="Blog" count={response.results.length} />
                 {response.results.map((item) => {
                     if (item.object !== "page" || !("properties" in item)) return;
                     const blog = item as PageObjectResponse;
@@ -159,12 +160,12 @@ export default async function Blogs() {
                             slug={slug}
                             coverPrefetchSrc={coverSrc}
                         >
-                            <div className="flex justify-between items-start gap-4">
-                                <div className="flex flex-col gap-1.5 h-full justify-center mt-1">
-                                    <h2 className="text-base font-[450] group-hover:underline text-wrap leading-snug">
+                            <div className="flex justify-between items-start gap-3 sm:gap-6 border-b pb-6 mb-6">
+                                <div className="min-w-0 wrap-anywhere flex flex-col gap-1.5 h-full justify-center mt-1">
+                                    <h2 className="font-mono text-base font-semibold group-hover:text-primary group-hover:underline text-wrap leading-snug">
                                         {title}
                                     </h2>
-                                    <p className="text-sm font-[350] text-foreground/70 empty:hidden">
+                                    <p className="text-sm leading-relaxed text-muted-foreground empty:hidden">
                                         {blog.properties.Abstract?.type === "rich_text" &&
                                             blog.properties.Abstract.rich_text[0]?.plain_text}
                                     </p>
@@ -184,14 +185,14 @@ export default async function Blogs() {
                                     </p>
                                 </div>
                                 {blog.cover && coverSrc && (
-                                    <div className="min-w-28 max-w-28 sm:min-w-30 sm:max-w-30 mt-2">
+                                    <div className="min-w-20 max-w-20 sm:min-w-30 sm:max-w-30 mt-2">
                                         <Image
                                             src={coverSrc}
                                             alt={`${title} cover image`}
                                             width={160}
                                             height={90}
                                             quality={40}
-                                            className="rounded-md w-full h-auto"
+                                            className="border w-full h-auto"
                                         />
                                     </div>
                                 )}
