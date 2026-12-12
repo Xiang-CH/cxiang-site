@@ -67,7 +67,7 @@ export function TerminalName({ className }: { className: string }) {
         <h1
             ref={heading}
             aria-label={name}
-            className={`inline-block text-left text-[clamp(1rem,7vw,3rem)] leading-none scale-y-115 uppercase ${className}`}
+            className={`inline-block text-left text-[3rem] tracking-tighter leading-none scale-y-115 uppercase ${className}`}
         >
             {name.split(" ").map((word, index) => (
                 <Fragment key={word}>
@@ -80,7 +80,7 @@ export function TerminalName({ className }: { className: string }) {
                             >
                                 <span
                                     data-roll-letter={letter}
-                                    className="relative inline-block before:absolute before:left-full before:content-[attr(data-roll-letter)] after:absolute after:left-[200%] after:content-[attr(data-roll-letter)]"
+                                    className="relative inline-block w-[0.95em] before:absolute before:left-full before:content-[attr(data-roll-letter)] after:absolute after:left-[200%] after:content-[attr(data-roll-letter)]"
                                 >
                                     {letter}
                                 </span>
