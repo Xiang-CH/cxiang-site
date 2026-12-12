@@ -68,8 +68,8 @@
         ],
         "agentLabel": "AI 智能体指南（llms.txt）",
         "sysInit": "XIANG-OS v2026.11",
-        "about": "我是 HireEZ 的软件工程师，正在用 EZ Agent 重构整个招聘流程。",
-        "stack": "我喜欢让一群 AI 智能体分工协作，一起规划、实现并验证方案，用简洁优雅的方式解决实际问题。",
+        "about": "我在 HireEZ 做软件工程师，正在和团队一起用 EZ Agent 重新定义主动招聘。",
+        "stack": "最近很喜欢折腾 Agent，从构思、实现到测试，让它们分工合作，把想法变成真正好用的东西。",
         "contactIntro": "欢迎通过以下方式联系我。",
         "cli": {
             "launcher": "打开交互式 CLI",
