@@ -50,7 +50,6 @@ export default async function Home({ params }: Props) {
         name: t("intro.name"),
         links: t.raw("intro.links"),
         about: t("terminal.about"),
-        stack: t("terminal.stack"),
         sectionLabels: {
             about: t("main.about.label"),
             experience: t("main.experience.label"),

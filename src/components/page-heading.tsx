@@ -1,14 +1,15 @@
-import { Orbit } from "./orbit";
-export function PageHeading({ title }: { title: string }) {
+export function PageHeading({ title, count }: { title: string; count?: number }) {
     return (
-        <div className="flex items-center justify-between border-b py-8 sm:py-12">
-            <h1 className="text-[clamp(4rem,9vw,7.5rem)] leading-none font-display tracking-tight">
+        <div className="flex items-baseline justify-between border-b py-7 sm:py-10">
+            <h1 className="text-[clamp(4rem,8vw,6.25rem)] leading-none font-display tracking-tight">
                 {title}
                 <i className="text-primary">.</i>
             </h1>
-            <div className="w-22 sm:w-37">
-                <Orbit />
-            </div>
+            {count !== undefined && (
+                <span className="font-mono text-primary text-sm tabular-nums">
+                    [ {String(count).padStart(2, "0")} ]
+                </span>
+            )}
         </div>
     );
 }

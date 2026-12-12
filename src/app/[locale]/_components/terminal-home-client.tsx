@@ -4,7 +4,8 @@ import { GitHubLogoIcon, LinkedInLogoIcon, InstagramLogoIcon } from "@radix-ui/r
 import XTwitterIcon from "@/components/icons/twitter-icon";
 import type { TerminalContent } from "./terminal-content";
 import { TerminalHomeViewTransition } from "./terminal-home-view-transition";
-import { Orbit } from "@/components/orbit";
+import { Highlights } from "./highlights";
+
 export default function TerminalHomeClient({ content }: { content: TerminalContent }) {
     const zh = content.locale === "zh-CN";
     const social = [
@@ -66,40 +67,48 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
     return (
         <TerminalHomeViewTransition>
             <main>
-                <section className="relative grid md:grid-cols-[1.25fr_1fr] items-center gap-2 md:gap-8 py-8 md:py-14">
-                    <div>
-                        <div className="flex items-center justify-between">
-                            <p className="flex items-center gap-2.5 text-primary font-mono uppercase tracking-[.13em] text-xs">
-                                <span className="size-2 rounded-full bg-primary" />
-                                {zh ? "软件工程师" : "Software engineer"}
-                            </p>
-                            {locale}
-                        </div>
-                        <h1 className="mt-4 mb-7 text-[clamp(4.4rem,11vw,8.6rem)] leading-[.99] tracking-[-.045em] font-display">
-                            {zh ? (
-                                "陈想"
-                            ) : (
-                                <>
-                                    Chen <i className="text-primary">Xiang</i>
-                                </>
-                            )}
-                        </h1>
-                        <p className="max-w-[30rem] text-lg sm:text-xl leading-relaxed tracking-[-.02em]">
-                            {content.about}
+                <section className="py-7 sm:py-11 lg:py-14">
+                    <div className="flex items-center justify-between">
+                        <p className="flex items-center gap-2.5 text-primary font-mono uppercase tracking-[.13em] text-xs">
+                            <span className="size-2 rounded-full bg-primary" />
+                            {zh ? "软件工程师" : "Software engineer"}
                         </p>
-                        <p className="text-muted-foreground leading-relaxed mt-3 max-w-[30rem]">
-                            {content.stack}
-                        </p>
-                        <div className="mt-7">{links}</div>
+                        {locale}
                     </div>
-                    <div className="w-full max-w-66 md:max-w-none mx-auto">
-                        <Orbit />
+                    <div className="grid items-center gap-4 md:grid-cols-[1.07fr_1fr] md:gap-10">
+                        <div>
+                            <h1 className="mt-2 mb-6 text-[clamp(4.4rem,21vw,7.6rem)] md:text-[clamp(4.5rem,10.6vw,8.35rem)] leading-[1.05] tracking-[-.045em] font-display">
+                                {zh ? (
+                                    <>
+                                        {content.name}{" "}
+                                        <i className="text-primary text-[.48em] tracking-normal">
+                                            Chen Xiang
+                                        </i>
+                                    </>
+                                ) : (
+                                    <>
+                                        Chen <i className="text-primary">Xiang</i>
+                                    </>
+                                )}
+                            </h1>
+                            <p className="max-w-[31rem] text-[1.06rem] sm:text-xl leading-relaxed tracking-[-.02em]">
+                                {content.about}
+                            </p>
+                            <div className="mt-5 sm:mt-7">{links}</div>
+                        </div>
+                        <div className="md:pt-9">
+                            <div
+                                aria-hidden="true"
+                                className="mx-auto w-full max-w-[31rem] aspect-[640/228] bg-primary [mask:url(/harbour.svg)_center/contain_no-repeat]"
+                            />
+                        </div>
                     </div>
                 </section>
+                <Highlights zh={zh} />
                 <section className="grid gap-5 md:grid-cols-[1fr_2.55fr] border-t py-9">
                     <h2 className="font-display text-[2.7rem] leading-none tracking-tight">
                         <sup className="text-primary text-xs font-mono mr-3 align-top top-1">
-                            01
+                            03
                         </sup>
                         {content.sectionLabels.experience}
                     </h2>
@@ -136,7 +145,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                 <section className="grid gap-6 md:grid-cols-[1fr_2.55fr] border-t py-9">
                     <h2 className="font-display text-[2.7rem] leading-none tracking-tight">
                         <sup className="text-primary text-xs font-mono mr-3 align-top top-1">
-                            02
+                            04
                         </sup>
                         {content.sectionLabels.contact}
                     </h2>

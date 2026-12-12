@@ -117,7 +117,7 @@ export default async function Blogs() {
                     entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
                 />
                 <main className="w-full">
-                    <PageHeading title="Blog" />
+                    <PageHeading title="Blog" count={response.results.length} />
                     <p className="py-12 text-muted-foreground">Coming soon…</p>
                 </main>
             </>
@@ -135,7 +135,7 @@ export default async function Blogs() {
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
             />
             <main className="w-full">
-                <PageHeading title="Blog" />
+                <PageHeading title="Blog" count={response.results.length} />
                 {response.results.map((item) => {
                     if (item.object !== "page" || !("properties" in item)) return;
                     const blog = item as PageObjectResponse;

@@ -8,7 +8,6 @@ export type TerminalContent = {
         resume: string;
     };
     about: string;
-    stack: string;
     sectionLabels: {
         about: string;
         experience: string;

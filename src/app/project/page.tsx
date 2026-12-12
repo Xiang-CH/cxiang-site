@@ -67,7 +67,7 @@ export default async function Projects() {
                     entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
                 />
                 <main className="w-full">
-                    <PageHeading title="Projects" />
+                    <PageHeading title="Projects" count={response.results.length} />
                     <p className="py-12 text-muted-foreground">Coming soon…</p>
                 </main>
             </>
@@ -80,7 +80,7 @@ export default async function Projects() {
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Projects" }]}
             />
             <main className="w-full">
-                <PageHeading title="Projects" />
+                <PageHeading title="Projects" count={response.results.length} />
                 <div className="grid sm:grid-cols-2 gap-x-10 gap-y-12 pt-9">
                     {response.results.map((item) => {
                         if (item.object !== "page" || !("properties" in item)) return;
