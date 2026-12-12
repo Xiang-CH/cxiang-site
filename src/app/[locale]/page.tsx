@@ -49,7 +49,7 @@ export default async function Home({ params }: Props) {
         locale,
         onboarding: t("terminal.onboarding"),
         systemInfo: t("terminal.systemInfo"),
-        agentMsg: t("terminal.agentMsg"),
+        agentLabel: t("terminal.agentLabel"),
         name: t("intro.name"),
         typedRole: t("terminal.typedRole"),
         typedRoles: t.raw("terminal.typedRoles"),

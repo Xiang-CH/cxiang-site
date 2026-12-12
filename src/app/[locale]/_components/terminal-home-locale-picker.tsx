@@ -32,6 +32,7 @@ export function TerminalHomeLocalePicker({ currentLocale }: { currentLocale: str
                     <button
                         key={code}
                         type="button"
+                        aria-pressed={isActive}
                         disabled={isPending}
                         aria-busy={!isActive && isPending}
                         onClick={(event) => {

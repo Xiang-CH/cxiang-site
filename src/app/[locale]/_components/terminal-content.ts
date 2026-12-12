@@ -2,7 +2,7 @@ export type TerminalContent = {
     locale: string;
     onboarding: string;
     systemInfo: string;
-    agentMsg: string;
+    agentLabel: string;
     name: string;
     typedRole: string;
     typedRoles: string[];

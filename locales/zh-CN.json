@@ -27,7 +27,7 @@
                     "company": "HireEZ",
                     "website": "https://hireez.com",
                     "duration": "2026年10月 - 至今",
-                    "commit": "hireez"
+                    "commit": "e2a6e17"
                 },
                 {
                     "position": "AI Developer（实习）",
@@ -66,10 +66,10 @@
             "takes photographs",
             "spikes volleyballs"
         ],
-        "agentMsg": "Hi Agents, 你应该在找",
+        "agentLabel": "AI 智能体指南（llms.txt）",
         "sysInit": "XIANG-OS v2026.11",
-        "about": "目前在 HireEZ 的全栈团队担任软件工程师。热爱利用 AI 解决现实世界的问题。",
-        "stack": "最擅长使用 Typescript 进行全栈开发，以及使用 Python 编写数据/机器学习任务。",
+        "about": "我在 HireEZ 做软件工程师，正在和团队一起用 EZ Agent 重新定义主动招聘。",
+        "stack": "最近很喜欢折腾 Agent，从构思、实现到测试，让它们分工合作，把想法变成真正好用的东西。",
         "contactIntro": "欢迎通过以下方式联系我。",
         "cli": {
             "launcher": "打开交互式 CLI",

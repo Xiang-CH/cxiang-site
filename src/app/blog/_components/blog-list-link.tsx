@@ -29,7 +29,7 @@ export function BlogListLink({
         <Link
             href={href}
             transitionTypes={["blog-open"]}
-            className="w-full items-center group"
+            className="block w-full group"
             onPointerEnter={prefetchCover}
         >
             <ViewTransition name={`blog-${slug}`} share="blog-open" default="none">

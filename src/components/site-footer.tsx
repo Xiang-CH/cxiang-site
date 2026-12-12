@@ -17,10 +17,12 @@ export default function SiteFooter() {
     const markdownHref = markdownMirrorPathname(pathname);
 
     return (
-        <footer className="my-6 flex items-center justify-center px-8 pb-[env(safe-area-inset-bottom)]">
-            <div className="text-[0.65rem] text-muted-foreground w-full flex flex-wrap items-center justify-center gap-3 max-w-244">
+        <footer className="my-6 flex items-center justify-center px-4 pb-[env(safe-area-inset-bottom)]">
+            <div className="text-xs text-muted-foreground w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-215 pt-5 font-mono">
                 <span>{"©"} 2026 Chen Xiang</span>
-                <span>|</span>
+                <span aria-hidden="true" className="hidden sm:inline">
+                    |
+                </span>
                 <a
                     href={markdownHref}
                     rel="noopener noreferrer"
@@ -29,7 +31,9 @@ export default function SiteFooter() {
                     <MarkdownIcon size={12} className="shrink-0" aria-hidden />
                     View Markdown
                 </a>
-                <span>|</span>
+                <span aria-hidden="true" className="hidden sm:inline">
+                    |
+                </span>
                 <a
                     href="https://github.com/Xiang-CH/cxiang-site"
                     target="_blank"
