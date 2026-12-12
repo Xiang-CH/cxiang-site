@@ -19,6 +19,18 @@ const headingFont = Press_Start_2P({
     display: "swap",
 });
 
+function linkIntro(line: string) {
+    return line.split(/(HireEZ|EZ Agent)/).map((part, index) => {
+        if (part !== "HireEZ" && part !== "EZ Agent") return part;
+        const href = part === "HireEZ" ? "https://hireez.com/" : "https://hireez.com/ez-agent/";
+        return (
+            <a key={index} className="th-link" href={href}>
+                {part}
+            </a>
+        );
+    });
+}
+
 function Box({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="relative border border-(--th-border) p-[clamp(0.75rem,2vw,1.25rem)] mb-8">
@@ -137,7 +149,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                     key={i}
                                     className={`text-[clamp(0.85rem,1.8vw,0.97rem)] leading-[1.6] text-(--th-text)${i > 0 ? " mt-4" : ""}`}
                                 >
-                                    {line}
+                                    {content.locale === "en" ? linkIntro(line) : line}
                                 </p>
                             ))}
                             <p className="text-[clamp(0.85rem,1.8vw,0.97rem)] leading-[1.6] text-(--th-text) mt-4">
