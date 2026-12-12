@@ -1,6 +1,7 @@
 "use client";
 
 import "../../_components/terminal-home-client.css";
+import { Mark } from "@/components/mark";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -960,20 +961,19 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
     return (
         <TerminalCliViewTransition>
             <main className="terminal-page cli-terminal-page h-dvh overflow-hidden bg-(--th-bg) px-1 py-4 font-mono text-(--th-text)">
-                <section className="mx-auto flex h-full min-h-0 max-w-5xl flex-col overflow-hidden border border-(--th-border) bg-(--th-bg) p-3 sm:p-5">
+                <section className="mx-auto flex h-full min-h-0 max-w-270 flex-col overflow-hidden border border-(--th-border) bg-(--th-bg) p-3 sm:p-5">
                     <header className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-(--th-border) pb-3">
-                        <p className="text-xs tracking-[0.2em] text-(--cli-site-accent)">
+                        <p className="flex items-center gap-3 font-display text-primary text-3xl">
+                            <Mark />
                             {content.copy.title}
                         </p>
                         <div className="flex items-center gap-2">
-                            <p className="text-[0.65rem] text-cyan-700 dark:text-cyan-300">
-                                cwd: {displayPath(cwd)}
-                            </p>
+                            <p className="text-[0.65rem] text-primary">cwd: {displayPath(cwd)}</p>
                             <Button
                                 asChild
                                 size="icon-sm"
                                 variant="ghost"
-                                className="text-(--th-dim) hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300"
+                                className="text-(--th-dim) hover:bg-accent hover:text-primary"
                             >
                                 <Link
                                     href={content.homeHref}
@@ -1006,7 +1006,7 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
                                                     key={item.id}
                                                     className={
                                                         item.kind === "directory"
-                                                            ? "text-cyan-700 dark:text-cyan-300"
+                                                            ? "text-primary"
                                                             : undefined
                                                     }
                                                 >
@@ -1021,16 +1021,16 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
                                     return (
                                         <div key={`${entry.type}-${index}`}>
                                             {entry.title && (
-                                                <p className="mb-1 text-xs text-emerald-700 dark:text-emerald-300">
+                                                <p className="mb-1 text-xs text-primary">
                                                     {entry.title}
                                                 </p>
                                             )}
-                                            <ul className="space-y-2 border-l border-cyan-600/35 pl-3 dark:border-cyan-300/35">
+                                            <ul className="space-y-2 border-l border-primary/40 pl-3">
                                                 {entry.items.map((item) => (
                                                     <li key={item.id}>
                                                         {item.id.toLocaleLowerCase() !==
                                                             item.title.toLocaleLowerCase() && (
-                                                            <span className="mr-2 text-xs text-cyan-700 dark:text-cyan-300">
+                                                            <span className="mr-2 text-xs text-primary">
                                                                 {item.id}
                                                             </span>
                                                         )}
@@ -1047,7 +1047,7 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
                                                             <span
                                                                 className={
                                                                     item.kind === "directory"
-                                                                        ? "text-cyan-700 dark:text-cyan-300"
+                                                                        ? "text-primary"
                                                                         : undefined
                                                                 }
                                                             >
@@ -1093,13 +1093,9 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
                                 if (entry.type === "command") {
                                     return (
                                         <p key={`${entry.type}-${index}`}>
-                                            <span className="text-emerald-700 dark:text-emerald-300">
-                                                ➜
-                                            </span>
+                                            <span className="text-primary">➜</span>
                                             <span className="text-(--th-text)"> </span>
-                                            <span className="text-cyan-700 dark:text-cyan-300">
-                                                {entry.path}
-                                            </span>
+                                            <span className="text-primary">{entry.path}</span>
                                             <span className="text-(--th-text)"> {entry.text}</span>
                                         </p>
                                     );
@@ -1127,7 +1123,7 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
                             }}
                         >
                             {suggestions.length > 0 && (
-                                <p className="mb-2 text-xs text-cyan-700 dark:text-cyan-300">
+                                <p className="mb-2 text-xs text-primary">
                                     {suggestions.slice(0, 8).join("   ")}
                                 </p>
                             )}
@@ -1144,12 +1140,8 @@ export default function PortfolioCli({ content }: { content: CliContent }) {
                                         </span>
                                     ) : (
                                         <>
-                                            <span className="mr-2 text-emerald-700 dark:text-emerald-300">
-                                                ➜
-                                            </span>
-                                            <span className="text-cyan-700 dark:text-cyan-300">
-                                                {displayPath(cwd)}
-                                            </span>
+                                            <span className="mr-2 text-primary">➜</span>
+                                            <span className="text-primary">{displayPath(cwd)}</span>
                                         </>
                                     )}
                                 </span>

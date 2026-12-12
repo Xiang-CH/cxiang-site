@@ -1,13 +1,6 @@
 export type TerminalContent = {
     locale: string;
-    onboarding: string;
-    systemInfo: string;
-    agentMsg: string;
     name: string;
-    typedRole: string;
-    typedRoles: string[];
-    sysInit: string;
-    cliLauncher: string;
     links: {
         github: string;
         linkedin: string;

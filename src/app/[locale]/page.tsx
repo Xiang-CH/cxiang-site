@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Renders the localized terminal-style home page with translated content and breadcrumb metadata.
+ * Renders the localized home page with translated content and breadcrumb metadata.
  *
  * @param params - A promise containing the requested locale.
  */
@@ -47,14 +47,7 @@ export default async function Home({ params }: Props) {
 
     const content: TerminalContent = {
         locale,
-        onboarding: t("terminal.onboarding"),
-        systemInfo: t("terminal.systemInfo"),
-        agentMsg: t("terminal.agentMsg"),
         name: t("intro.name"),
-        typedRole: t("terminal.typedRole"),
-        typedRoles: t.raw("terminal.typedRoles"),
-        sysInit: t("terminal.sysInit"),
-        cliLauncher: t("terminal.cli.launcher"),
         links: t.raw("intro.links"),
         about: t("terminal.about"),
         stack: t("terminal.stack"),

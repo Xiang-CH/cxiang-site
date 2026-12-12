@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
-import { JetBrains_Mono, Noto_Sans } from "next/font/google";
+import { JetBrains_Mono, Noto_Sans, Instrument_Serif } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import "@/app/globals.css";
@@ -19,6 +19,13 @@ import {
 } from "@/lib/seo";
 import SiteFooter from "@/components/site-footer";
 
+const display = Instrument_Serif({
+    style: ["normal", "italic"],
+    weight: "400",
+    subsets: ["latin"],
+    display: "swap",
+    variable: "--display",
+});
 const notoSans = Noto_Sans({
     variable: "--font-noto-sans",
     subsets: ["latin"],
@@ -104,18 +111,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 />
             </head>
             <body
-                className={`${notoSans.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-full pb-[env(safe-area-inset-bottom)] flex flex-col`}
+                className={`${display.variable} ${notoSans.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-full pb-[env(safe-area-inset-bottom)] flex flex-col`}
             >
                 <ThemeProvider
                     attribute="class"
-                    defaultTheme="system"
+                    defaultTheme="light"
                     enableSystem
                     disableTransitionOnChange
                 >
                     <ConsoleArtLogger />
                     <MenuBar />
-                    <div className="px-4">
-                        <div className="min-h-[calc(100vh-var(--spacing)*28)] max-w-244 mx-auto">
+                    <div className="px-5 sm:px-9">
+                        <div className="min-h-[calc(100svh-11rem)] max-w-270 mx-auto">
                             {children}
                         </div>
                     </div>

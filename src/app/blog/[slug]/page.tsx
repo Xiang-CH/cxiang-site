@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { cacheLife, cacheTag } from "next/cache";
 import {
     getBlog,
@@ -341,6 +343,12 @@ async function CachedBlogBySlug({ slug, stats }: { slug: string; stats: ReactNod
                     __html: JSON.stringify(blogJsonLd),
                 }}
             />
+            <Link
+                href="/blog"
+                className="flex items-center gap-2 py-6 text-primary font-mono text-sm w-fit hover:underline"
+            >
+                <ArrowLeft size={16} /> Blog
+            </Link>
             <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2">
                 <BlogPostShell slug={seoData.post.slug}>
                     <NotionPageClient
