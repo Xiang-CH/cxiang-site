@@ -94,7 +94,7 @@ export default function MenuBar() {
                     "w-full top-0 px-4 z-10 header transition-[top] bg-background font-mono"
                 )}
             >
-                <div className="flex items-center justify-between h-14 max-w-215 mx-auto">
+                <div className="flex items-center justify-between h-12 max-w-215 mx-auto">
                     <Link
                         href={homeHref}
                         transitionTypes={["to-home"]}
@@ -147,7 +147,7 @@ export default function MenuBar() {
                                         ? "page"
                                         : undefined
                                 }
-                                className="inline-flex items-center h-14 text-muted-foreground hover:text-foreground aria-[current=page]:font-bold"
+                                className="inline-flex items-center h-12 text-muted-foreground hover:text-foreground aria-[current=page]:font-bold"
                             >
                                 {item.label}
                             </Link>
@@ -155,7 +155,7 @@ export default function MenuBar() {
                     </nav>
                 </div>
             </header>
-            {!isHomeRoute ? <div className="h-14 shrink-0" aria-hidden /> : null}
+            {!isHomeRoute ? <div className="h-12 shrink-0" aria-hidden /> : null}
         </>
     );
 }
