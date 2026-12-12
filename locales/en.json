@@ -68,7 +68,7 @@
         ],
         "agentLabel": "AI agent guide (llms.txt)",
         "sysInit": "XIANG-OS v2026.11",
-        "about": "I’m a software engineer at HireEZ, rebuilding outbound hiring with EZ Agent.",
+        "about": "I’m a software engineer at HireEZ, rebuilding hiring end-to-end with EZ Agent.",
         "stack": "I enjoy orchestrating swarms of agents to plan, build, and verify elegant solutions to real-world problems.",
         "contactIntro": "Feel free to reach out and connect!",
         "cli": {
