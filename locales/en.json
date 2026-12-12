@@ -27,7 +27,7 @@
                     "company": "HireEZ",
                     "website": "https://hireez.com",
                     "duration": "Oct 2026 - Present",
-                    "commit": "hireez"
+                    "commit": "e2a6e17"
                 },
                 {
                     "position": "AI Developer Intern",
@@ -66,10 +66,10 @@
             "takes photographs",
             "spikes volleyballs"
         ],
-        "agentMsg": "Hi Agents, you are probably looking for",
+        "agentLabel": "AI agent guide (llms.txt)",
         "sysInit": "XIANG-OS v2026.11",
-        "about": "Software Engineer on the full stack team at HireEZ. I love building AI-powered solutions to real-world problems.",
-        "stack": "Most comfortable with full stack development in Typescript and coding data/ML tasks in Python.",
+        "about": "I’m a software engineer at HireEZ, rebuilding hiring end-to-end with EZ Agent.",
+        "stack": "I enjoy orchestrating swarms of agents to plan, build, and verify elegant solutions to real-world problems.",
         "contactIntro": "Feel free to reach out and connect!",
         "cli": {
             "launcher": "Open interactive CLI",

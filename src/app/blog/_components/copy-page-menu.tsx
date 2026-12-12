@@ -81,7 +81,7 @@ export default function CopyPageMenu({ slug }: { slug: string }) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 w-38 flex-1 shrink gap-1.5 rounded-r-none border-r-0 px-2.5 text-xs shadow-xs justify-start"
+                className="h-8 w-auto flex-1 shrink gap-1.5 rounded-r-none border-r-0 px-2.5 text-xs shadow-xs justify-start"
                 disabled={copying}
                 aria-busy={copying}
                 onClick={() => void copyPageMarkdown()}

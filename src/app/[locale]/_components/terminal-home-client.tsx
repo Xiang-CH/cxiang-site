@@ -1,6 +1,6 @@
 import "./terminal-home-client.css";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { Bot } from "lucide-react";
 import { Press_Start_2P } from "next/font/google";
 import { TypewriterText } from "./typewriter-text-client";
 import { GitHubLogoIcon, LinkedInLogoIcon, FileTextIcon } from "@radix-ui/react-icons";
@@ -18,6 +18,18 @@ const headingFont = Press_Start_2P({
     weight: "400",
     display: "swap",
 });
+
+function linkIntro(line: string) {
+    return line.split(/(HireEZ|EZ Agent)/).map((part, index) => {
+        if (part !== "HireEZ" && part !== "EZ Agent") return part;
+        const href = part === "HireEZ" ? "https://hireez.com/" : "https://hireez.com/ez-agent/";
+        return (
+            <a key={index} className="th-link" href={href}>
+                {part}
+            </a>
+        );
+    });
+}
 
 function Box({ label, children }: { label: string; children: ReactNode }) {
     return (
@@ -51,11 +63,21 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
     return (
         <div className="terminal-page">
             <TerminalHomeViewTransition>
-                <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-2 pb-4">
+                <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-3 pb-4">
                     <div className="relative z-1 max-w-215 mx-auto">
                         {/* ── Locale Onboarding ───────────────── */}
                         <Box label={content.onboarding}>
-                            <TerminalHomeLocalePicker currentLocale={content.locale} />
+                            <div className="flex items-center justify-between gap-3">
+                                <TerminalHomeLocalePicker currentLocale={content.locale} />
+                                <a
+                                    href="/llms.txt"
+                                    aria-label={content.agentLabel}
+                                    title={content.agentLabel}
+                                    className="-my-2 -mr-2 inline-flex size-9 shrink-0 items-center justify-center rounded text-(--th-dim) transition-colors hover:text-(--th-accent) focus-visible:text-(--th-accent)"
+                                >
+                                    <Bot size={19} aria-hidden="true" />
+                                </a>
+                            </div>
                         </Box>
 
                         {/* ── Boot / Identity ─────────────────── */}
@@ -63,14 +85,8 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             <p className="text-[0.7rem] text-(--th-dim) mb-[0.4rem]">
                                 {content.sysInit}
                             </p>
-                            <p className="text-[0.7rem] text-(--th-dim) mb-[0.4rem]">
-                                {content.agentMsg}{" "}
-                                <Link href="/llms.txt" className="text-(--th-dim)! th-link">
-                                    /llms.txt
-                                </Link>
-                            </p>
                             <Cmd>$ whoami</Cmd>
-                            <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-3">
+                            <div className="pl-4 border-l-2 border-l-border pt-1">
                                 <TerminalName className={headingFont.className} />
                                 {content.locale != "en" && (
                                     <h2 className="text-[clamp(1.5rem,2vw,2.5rem)] opacity-40 leading-none">
@@ -133,7 +149,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                     key={i}
                                     className={`text-[clamp(0.85rem,1.8vw,0.97rem)] leading-[1.6] text-(--th-text)${i > 0 ? " mt-4" : ""}`}
                                 >
-                                    {line}
+                                    {linkIntro(line)}
                                 </p>
                             ))}
                             <p className="text-[clamp(0.85rem,1.8vw,0.97rem)] leading-[1.6] text-(--th-text) mt-4">
@@ -146,10 +162,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             <Cmd>$ git log --experience</Cmd>
                             <div className="flex flex-col gap-4">
                                 {content.experience.map((e) => (
-                                    <div
-                                        key={e.commit}
-                                        className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)]"
-                                    >
+                                    <div key={e.commit} className="pl-4 border-l-2 border-l-border">
                                         <p className="text-[0.65rem] text-(--th-accent) mb-[0.15rem]">
                                             commit {e.commit}
                                         </p>

@@ -4,25 +4,13 @@ import { NotionRenderer } from "react-notion-x";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { type ReactNode } from "react";
-import { type CodeBlock, type ExtendedRecordMap } from "notion-types";
+import { type ExtendedRecordMap } from "notion-types";
 import SponsorCard from "@/components/sponsor-card";
 import CopyPageMenu from "./copy-page-menu";
 import "./notion.css";
 
-// Dynamically import components used by NotionRenderer, ensuring they are client-side
-const Code = dynamic(() => import("react-notion-x-code-block").then((m) => m.Code));
-function CustomCode({ block }: { block: CodeBlock }) {
-    return (
-        <Code
-            block={block}
-            themes={{
-                light: "material-theme-lighter", // "catppuccin-latte",
-                dark: "material-theme-darker",
-            }}
-            showLangLabel={false}
-        />
-    );
-}
+import { ArticleCode, HighlightsContext } from "./article-code";
+import type { Highlights } from "./highlight-code";
 
 const Collection = dynamic(() =>
     import("react-notion-x/build/third-party/collection").then((m) => m.Collection)
@@ -32,6 +20,7 @@ const Equation = dynamic(() =>
 );
 
 interface NotionPageClientProps {
+    highlights: Highlights;
     recordMap: ExtendedRecordMap;
     slug: string;
     publishDate?: string;
@@ -52,6 +41,7 @@ interface NotionPageClientProps {
  * @returns The rendered Notion page.
  */
 export default function NotionPageClient({
+    highlights,
     recordMap,
     slug,
     publishDate,
@@ -60,40 +50,42 @@ export default function NotionPageClient({
     fullPage = true,
 }: NotionPageClientProps) {
     return (
-        <NotionRenderer
-            disableHeader
-            showTableOfContents
-            recordMap={recordMap}
-            fullPage={fullPage}
-            pageAside={
-                <>
-                    <CopyPageMenu slug={slug} />
-                    {stats}
-                </>
-            }
-            components={{
-                Code: CustomCode,
-                Collection,
-                Equation,
-                nextImage: Image,
-            }}
-            pageHeader={
-                <div className="notion-published-date flex flex-wrap items-center gap-x-2.5 gap-y-1 pb-4 text-muted-foreground">
-                    {publishDate && (
-                        <span>
-                            Published on{" "}
-                            {new Date(publishDate).toLocaleDateString(undefined, {
-                                year: "numeric",
-                                month: "long",
-                                day: "numeric",
-                            })}
-                        </span>
-                    )}
-                    {publishDate && readTimeMinutes && <span aria-hidden>·</span>}
-                    {readTimeMinutes && <span>{readTimeMinutes} min read</span>}
-                </div>
-            }
-            pageFooter={<SponsorCard />}
-        />
+        <HighlightsContext.Provider value={highlights}>
+            <NotionRenderer
+                disableHeader
+                showTableOfContents
+                recordMap={recordMap}
+                fullPage={fullPage}
+                pageAside={
+                    <>
+                        <CopyPageMenu slug={slug} />
+                        {stats}
+                    </>
+                }
+                components={{
+                    Code: ArticleCode,
+                    Collection,
+                    Equation,
+                    nextImage: Image,
+                }}
+                pageHeader={
+                    <div className="notion-published-date flex flex-wrap items-center gap-x-2.5 gap-y-1 pb-4 text-xs text-muted-foreground">
+                        {publishDate && (
+                            <span>
+                                Published on{" "}
+                                {new Date(publishDate).toLocaleDateString(undefined, {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
+                                })}
+                            </span>
+                        )}
+                        {publishDate && readTimeMinutes && <span aria-hidden>·</span>}
+                        {readTimeMinutes && <span>{readTimeMinutes} min read</span>}
+                    </div>
+                }
+                pageFooter={<SponsorCard />}
+            />
+        </HighlightsContext.Provider>
     );
 }

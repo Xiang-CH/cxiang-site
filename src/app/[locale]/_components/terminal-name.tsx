@@ -27,8 +27,9 @@ export function TerminalName({ className }: { className: string }) {
 
             // Roll the odd letters first, then the even letters before the first group settles.
             const evenStart = (duration + (Math.floor(letters.length / 2) - 1) * stagger) * 0.7;
+            // Space copies one em apart so fractional rounding cannot expose the next glyph in the 0.95em window.
             animations = letters.map((letter, index) =>
-                letter.animate([{ transform: "translateX(-200%)" }, { transform: "none" }], {
+                letter.animate([{ transform: "translateX(-2em)" }, { transform: "none" }], {
                     duration,
                     delay: Math.floor(index / 2) * stagger + (index % 2 === 0 ? evenStart : 0),
                     easing: "cubic-bezier(0.165, 0.84, 0.44, 1)",
@@ -80,7 +81,7 @@ export function TerminalName({ className }: { className: string }) {
                             >
                                 <span
                                     data-roll-letter={letter}
-                                    className="relative inline-block w-[0.95em] before:absolute before:left-full before:content-[attr(data-roll-letter)] after:absolute after:left-[200%] after:content-[attr(data-roll-letter)]"
+                                    className="relative inline-block w-[0.95em] before:absolute before:left-[1em] before:content-[attr(data-roll-letter)] after:absolute after:left-[2em] after:content-[attr(data-roll-letter)]"
                                 >
                                     {letter}
                                 </span>

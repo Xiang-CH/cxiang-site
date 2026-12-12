@@ -11,22 +11,6 @@
 
 .notion-full-page {
     padding-bottom: calc(max(8vh, 90px)) !important;
-    transition: translate 0.3s ease-in-out !important;
-}
-
-@media (width >= 1000px) {
-    .notion-full-page {
-        translate: -8.6rem 0 !important;
-    }
-
-    .notion-aside {
-        align-items: flex-start !important;
-    }
-}
-@media (width < 1000px) {
-    .notion-aside {
-        flex-direction: row !important;
-    }
 }
 
 .notion-page-has-cover.notion-page-no-icon {
@@ -37,13 +21,11 @@
     left: 4rem !important;
 }
 
-.notion-aside {
-    padding-left: min(2rem, 2%) !important;
+.notion-app .notion-aside {
+    display: flex;
     align-items: flex-start;
-    width: fit-content !important;
-    max-width: 15.5rem !important;
-    gap: 0.75rem !important;
-    display: flex !important;
+    min-width: 0;
+    gap: 0.75rem;
 }
 
 /* react-notion-x renders TOC before pageAside; pull the utility bar above the TOC */
@@ -51,10 +33,12 @@
     order: -1 !important;
 }
 
-.notion-aside-table-of-contents {
+.notion-app .notion-aside-table-of-contents {
+    min-width: 0;
+    width: 100%;
     background-color: transparent !important;
     align-items: flex-start !important;
-    max-width: 15rem !important;
+    overflow-wrap: anywhere;
 }
 
 .notion-table-of-contents-item {
@@ -69,7 +53,7 @@
 }
 
 a.notion-table-of-contents-active-item {
-    color: #3c59a8 !important;
+    color: var(--primary) !important;
     font-weight: 500 !important;
 }
 
@@ -78,21 +62,12 @@ a.notion-table-of-contents-active-item {
 }
 
 @media (prefers-color-scheme: dark) {
-    a.notion-table-of-contents-active-item {
-        color: #afc0ee !important;
-    }
-
     a.notion-table-of-contents-item {
-        color: #bcbec5;
+        color: var(--muted-foreground);
     }
 
     .notion {
         color: var(--foreground) !important;
-    }
-
-    .notion-inline-code {
-        background-color: rgba(107, 105, 100, 0.257) !important;
-        color: #eb5757ea !important;
     }
 
     .notion-blue {
@@ -100,7 +75,7 @@ a.notion-table-of-contents-active-item {
     }
 
     .notion-link {
-        color: #b7d6f4 !important;
+        color: var(--primary) !important;
         text-decoration: underline !important;
     }
 
@@ -144,23 +119,46 @@ a.notion-table-of-contents-active-item {
     }
 }
 
-@media (width >= 1000px) and (height >= 300px) {
-    .notion-page-content-has-aside {
-        width: 61rem !important;
-        max-width: 61rem !important;
-        flex-direction: row !important;
-        display: flex !important;
-        justify-content: space-between !important;
-    }
-    .notion-page-content-inner {
-        width: 100% !important;
-        max-width: 44rem !important;
+/* Keep the article aligned with the header, including its 16px gutters. */
+.notion-app .notion-full-page {
+    width: 100%;
+    max-width: 55.75rem;
+    padding-inline: 1rem;
+}
+
+.notion-app .notion-page-content-has-aside {
+    width: 100%;
+    flex-direction: column;
+}
+
+.notion-app .notion-page-content-has-aside .notion-page-content-inner {
+    --notion-max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* The right margin must fit the gap, sidebar and outer gutter. */
+@media (width >= 85rem) {
+    .notion-app .notion-page-content-has-aside {
+        display: grid;
+        grid-template-columns: 100% 13rem;
+        gap: 1.5rem;
     }
 }
 
-@media (width < 1000px) {
-    .notion-aside-table-of-contents {
-        display: none !important;
+@media (width < 85rem) {
+    .notion-app .notion-aside {
+        position: static;
+        order: -1;
+        flex: none;
+        flex-flow: row wrap;
+        max-width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .notion-app .notion-aside-table-of-contents {
+        display: none;
     }
 }
 
@@ -182,4 +180,30 @@ html.dark .notion-app figure button {
 .notion-page code {
     tab-size: 2;
     -moz-tab-size: 2;
+}
+
+.notion-app.notion {
+    --bg-color: var(--background);
+    --fg-color: var(--foreground);
+    font-family: var(--font-noto-sans), sans-serif;
+}
+.notion-app :is(.notion-title, .notion-h, .notion-aside) {
+    font-family: var(--font-noto-sans), sans-serif;
+}
+.notion-app .notion-published-date {
+    font-family: var(--font-geist-mono), monospace;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+.notion-app .notion-page-content-inner :is(.notion-text, .notion-list) {
+    line-height: 1.7;
+}
+
+.notion-app .notion-page-content-inner a.notion-link {
+    color: var(--primary);
+}
+
+.notion-app .notion-inline-code {
+    background-color: var(--accent) !important;
+    color: var(--foreground) !important;
 }
