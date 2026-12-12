@@ -1,3 +1,4 @@
+import { highlightCode } from "../_components/highlight-code";
 import { cacheLife, cacheTag } from "next/cache";
 import {
     getBlog,
@@ -345,6 +346,7 @@ async function CachedBlogBySlug({ slug, stats }: { slug: string; stats: ReactNod
                 <BlogPostShell slug={seoData.post.slug}>
                     <NotionPageClient
                         recordMap={seoData.recordMap}
+                        highlights={await highlightCode(seoData.recordMap)}
                         slug={seoData.post.slug}
                         publishDate={seoData.publishedTime}
                         readTimeMinutes={seoData.readTimeMinutes}
