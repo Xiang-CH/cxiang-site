@@ -195,6 +195,10 @@ html.dark .notion-app figure button {
     border-bottom: 1px solid var(--border);
     margin-bottom: 1.5rem;
 }
+.notion-app .notion-page-content-inner :is(.notion-text, .notion-list) {
+    line-height: 1.7;
+}
+
 .notion-app .notion-page-content-inner a.notion-link {
     color: var(--primary);
 }
