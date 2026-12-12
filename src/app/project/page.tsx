@@ -79,7 +79,7 @@ export default async function Projects() {
             <BreadcrumbJsonLd
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Project" }]}
             />
-            <main className="w-full max-w-215 mx-auto py-7 sm:py-10">
+            <main className="w-full max-w-215 mx-auto pt-3.5 pb-7 sm:pt-5 sm:pb-10">
                 <DirectoryHeading title="Project" count={response.results.length} />
                 <div className="columns-1 sm:columns-2 gap-6">
                     {response.results.map((item) => {

@@ -51,7 +51,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
     return (
         <div className="terminal-page">
             <TerminalHomeViewTransition>
-                <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-6 pb-4">
+                <main className="font-mono home-scramble-scope min-h-screen bg-(--th-bg) text-(--th-text) pt-3 pb-4">
                     <div className="relative z-1 max-w-215 mx-auto">
                         {/* ── Locale Onboarding ───────────────── */}
                         <Box label={content.onboarding}>

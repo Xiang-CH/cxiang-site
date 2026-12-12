@@ -134,7 +134,7 @@ export default async function Blogs() {
             <BreadcrumbJsonLd
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
             />
-            <main className="w-full max-w-215 mx-auto py-7 sm:py-10">
+            <main className="w-full max-w-215 mx-auto pt-3.5 pb-7 sm:pt-5 sm:pb-10">
                 <DirectoryHeading title="Blog" count={response.results.length} />
                 {response.results.map((item) => {
                     if (item.object !== "page" || !("properties" in item)) return;
