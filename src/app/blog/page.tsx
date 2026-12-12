@@ -135,7 +135,7 @@ export default async function Blogs() {
                 entries={[{ name: "Home", item: BREADCRUMB_SITE_URL }, { name: "Blog" }]}
             />
             <main className="w-full max-w-215 mx-auto pt-3.5 pb-7 sm:pt-5 sm:pb-10">
-                <DirectoryHeading title="Blog" count={response.results.length} />
+                <DirectoryHeading title="Blog" />
                 {response.results.map((item) => {
                     if (item.object !== "page" || !("properties" in item)) return;
                     const blog = item as PageObjectResponse;
@@ -160,7 +160,7 @@ export default async function Blogs() {
                             slug={slug}
                             coverPrefetchSrc={coverSrc}
                         >
-                            <div className="flex justify-between items-start gap-3 sm:gap-6 border-b pb-6 mb-6">
+                            <div className="flex justify-between items-start gap-3 sm:gap-6 border-b border-border/60 pb-6 mb-6">
                                 <div className="min-w-0 wrap-anywhere flex flex-col gap-1.5 h-full justify-center mt-1">
                                     <h2 className="font-mono text-base font-semibold group-hover:text-primary group-hover:underline text-wrap leading-snug">
                                         {title}
