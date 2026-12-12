@@ -1,7 +1,9 @@
-import { MARKDOWN_CACHE_CONTROL, canonicalLinkHeaderForPath, estimateTokens } from "@/lib/llms";
+import { connection } from "next/server";
+import { canonicalLinkHeaderForPath, estimateTokens } from "@/lib/llms";
 import { buildSitemapMarkdown } from "@/lib/llms-notion";
 
 export async function GET() {
+    await connection();
     const body = await buildSitemapMarkdown();
 
     return new Response(body, {
@@ -9,7 +11,7 @@ export async function GET() {
         headers: {
             "Content-Type": "text/markdown; charset=utf-8",
             "x-markdown-tokens": String(estimateTokens(body)),
-            "Cache-Control": MARKDOWN_CACHE_CONTROL,
+            "Cache-Control": "private, no-store",
             Link: canonicalLinkHeaderForPath("/sitemap.xml"),
         },
     });

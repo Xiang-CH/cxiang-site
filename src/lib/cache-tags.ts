@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+
 export const CACHE_TAGS = {
     blogs: "content:blogs",
     blogSlugs: "content:blogs:slugs",
@@ -11,6 +13,7 @@ export function getBlogTag(slug: string) {
     return `content:blog:${slug}`;
 }
 
-export function getLlmsTag(locale: string) {
-    return `content:llms:${locale}`;
+export function revalidateContentTag(tag: string) {
+    // Ordinary edits can refresh in the background. Unpublishes expire immediately.
+    revalidateTag(tag, {});
 }

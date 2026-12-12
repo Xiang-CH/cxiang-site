@@ -1,7 +1,7 @@
 import { handleI18nRouting } from "./i18n/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { prefersMarkdown } from "./lib/accept";
-import { htmlPathnameFromMarkdown } from "./lib/llms";
+import { htmlPathnameFromMarkdown } from "./lib/markdown-path";
 
 export default async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;

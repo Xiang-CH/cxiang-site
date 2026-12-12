@@ -2,6 +2,9 @@
 import "server-only";
 import { Client, type QueryDataSourceResponse } from "@notionhq/client";
 import { NotionAPI } from "notion-client";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, getBlogTag } from "./cache-tags";
+import { getRecordMapReadTimeMinutes } from "./read-time";
 
 const notionSecret = process.env.NOTION_SECRET;
 const projectsDataSourceId = process.env.NOTION_PROJECTS_DATA_SOURCE_ID;
@@ -33,7 +36,11 @@ function emptyDataSourceQuery(): QueryDataSourceResponse {
     } as QueryDataSourceResponse;
 }
 
-export const getProjects = async () => {
+export async function getProjects() {
+    "use cache";
+    cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+    cacheTag(CACHE_TAGS.projects);
+
     if (!notion) {
         return emptyDataSourceQuery();
     }
@@ -52,24 +59,15 @@ export const getProjects = async () => {
             },
         ],
     });
-};
+}
 
-export const getBlogs = async () => {
+async function queryBlogs() {
     if (!notion) {
         return emptyDataSourceQuery();
     }
     return notion.dataSources.query({
         data_source_id: blogDataSourceId!,
-        filter: {
-            or: [
-                {
-                    property: "Live",
-                    checkbox: {
-                        equals: true,
-                    },
-                },
-            ],
-        },
+        filter: { property: "Live", checkbox: { equals: true } },
         sorts: [
             {
                 property: "Publish Date",
@@ -77,9 +75,13 @@ export const getBlogs = async () => {
             },
         ],
     });
-};
+}
 
-export const getBlogMetadata = async (id: string) => {
+export async function getBlogMetadata(id: string, slug: string) {
+    "use cache";
+    cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+    cacheTag(CACHE_TAGS.blogs, getBlogTag(slug));
+
     if (!id) {
         throw new Error("Blog ID is required");
     }
@@ -90,9 +92,13 @@ export const getBlogMetadata = async (id: string) => {
     return notion.pages.retrieve({
         page_id: id,
     });
-};
+}
 
-export const getBlog = async (id: string) => {
+export async function getBlog(id: string, slug: string) {
+    "use cache";
+    cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+    cacheTag(CACHE_TAGS.blogs, getBlogTag(slug));
+
     if (!id) {
         throw new Error("Blog ID is required");
     }
@@ -101,20 +107,27 @@ export const getBlog = async (id: string) => {
     }
 
     return api.getPage(id);
-};
+}
 
-// ---- Slug + Meta utilities appended below ----
+export async function getBlogReadTime(id: string, slug: string) {
+    "use cache";
+    cacheLife("days");
+    cacheTag(CACHE_TAGS.blogs, getBlogTag(slug));
+
+    const page = await getBlog(id, slug);
+    return page ? getRecordMapReadTimeMinutes(page) : null;
+}
 
 export type PostMeta = {
     id: string;
     title: string;
     slug: string;
     date?: string;
-    previousSlugs?: string[];
+    previousSlugs: string[];
 };
 
 // Normalize a string into a URL-safe slug
-export async function slugifyTitle(title: string): Promise<string> {
+function slugifyTitle(title: string): string {
     if (!title) return "post";
     // Unicode normalize and strip diacritics
     let s = title.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
@@ -193,10 +206,7 @@ function readPreviousSlugsProperty(prop: any): string[] | undefined {
  *   2) slugifyTitle(Title)
  * - Duplicate handling: suffix later duplicates with "-{shortId}" (first 8 chars of page id without dashes)
  */
-export async function getAllPostsMeta(
-    res?: Awaited<ReturnType<typeof getBlogs>>
-): Promise<PostMeta[]> {
-    const blogs = res ?? (await getBlogs());
+function readPostMetas(blogs: QueryDataSourceResponse): PostMeta[] {
     const metas: PostMeta[] = [];
     const usedSlugs = new Set<string>();
 
@@ -209,13 +219,7 @@ export async function getAllPostsMeta(
         // Prefer explicit "Slug" property if available
         const explicitSlugRaw = readStringProperty(page.properties?.Slug);
 
-        let candidateSlug = explicitSlugRaw
-            ? await slugifyTitle(explicitSlugRaw)
-            : await slugifyTitle(title);
-
-        if (!candidateSlug) {
-            candidateSlug = `post-${shortIdFromPageId(page.id)}`;
-        }
+        const candidateSlug = slugifyTitle(explicitSlugRaw ?? title);
 
         let finalSlug = candidateSlug;
         if (usedSlugs.has(finalSlug)) {
@@ -249,40 +253,35 @@ export async function getAllPostsMeta(
     return metas;
 }
 
-/**
- * Resolve a post by slug. Returns the post's current slug and previousSlugs.
- * If 'slug' matches a previous slug, caller can decide to redirect to the current slug.
- */
-export async function getPostBySlug(
-    slug: string
-): Promise<{ id: string; title: string; slug: string; previousSlugs: string[] } | null> {
-    const all = await getAllPostsMeta();
-    const direct = all.find((p) => p.slug === slug);
-    if (direct) {
-        return {
-            id: direct.id,
-            title: direct.title,
-            slug: direct.slug,
-            previousSlugs: direct.previousSlugs ?? [],
-        };
-    }
-    const prev = all.find((p) => (p.previousSlugs ?? []).includes(slug));
-    if (prev) {
-        return {
-            id: prev.id,
-            title: prev.title,
-            slug: prev.slug, // current slug
-            previousSlugs: prev.previousSlugs ?? [],
-        };
-    }
-    return null;
+export async function getBlogIndex() {
+    "use cache";
+    cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+    cacheTag(CACHE_TAGS.blogs, CACHE_TAGS.blogSlugs);
+
+    const response = await queryBlogs();
+    const metas = readPostMetas(response);
+    return { response, metas, byId: new Map(metas.map((post) => [post.id, post])) };
 }
 
-/**
- * Resolve the canonical slug for a given Notion page id.
- */
+export async function getAllPostsMeta(): Promise<PostMeta[]> {
+    return (await getBlogIndex()).metas;
+}
+
+export async function getPostBySlug(slug: string): Promise<PostMeta | null> {
+    const { metas } = await getBlogIndex();
+    return (
+        metas.find((post) => post.slug === slug) ??
+        metas.find((post) => post.previousSlugs.includes(slug)) ??
+        null
+    );
+}
+
 export async function getSlugById(id: string): Promise<string | null> {
-    const all = await getAllPostsMeta();
-    const found = all.find((p) => p.id === id);
-    return found?.slug ?? null;
+    return (await getBlogIndex()).byId.get(id)?.slug ?? null;
+}
+
+// Webhooks must check publication against Notion, never the pre-webhook cache.
+export async function getPublishedSlug(id: string | null, slug: string): Promise<string | null> {
+    const posts = readPostMetas(await queryBlogs());
+    return posts.find((post) => (id ? post.id === id : post.slug === slug))?.slug ?? null;
 }

@@ -16,6 +16,7 @@ import { notFound, redirect } from "next/navigation";
 import { type PageObjectResponse } from "@notionhq/client";
 import { type ExtendedRecordMap } from "notion-types";
 import { Suspense, type ReactNode } from "react";
+import { Toaster } from "sonner";
 import { getRecordMapReadTimeMinutes } from "@/lib/read-time";
 import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import { BREADCRUMB_SITE_URL } from "@/lib/breadcrumb-json-ld";
@@ -163,8 +164,8 @@ const getPostSeoData = async (slug: string) => {
     }
 
     const [recordMap, notionPage] = await Promise.all([
-        getBlog(post.id),
-        getBlogMetadata(post.id) as Promise<PageObjectResponse>,
+        getBlog(post.id, post.slug),
+        getBlogMetadata(post.id, post.slug) as Promise<PageObjectResponse>,
     ]);
 
     if (!recordMap) {
@@ -172,14 +173,14 @@ const getPostSeoData = async (slug: string) => {
     }
 
     const title =
-        (notionPage?.properties.Title.type === "title" &&
+        (notionPage?.properties.Title?.type === "title" &&
             notionPage.properties.Title.title[0]?.plain_text) ||
         post.title ||
         getTitleTextFromRecordMap(recordMap) ||
         "Blog Post";
 
     const notionAbstract =
-        notionPage?.properties.Abstract.type === "rich_text"
+        notionPage?.properties.Abstract?.type === "rich_text"
             ? notionPage.properties.Abstract.rich_text[0]?.plain_text || ""
             : "";
 
@@ -200,7 +201,6 @@ const getPostSeoData = async (slug: string) => {
     return {
         post,
         recordMap,
-        notionPage,
         title,
         description,
         coverImage,
@@ -352,6 +352,7 @@ async function CachedBlogBySlug({ slug, stats }: { slug: string; stats: ReactNod
                     />
                 </BlogPostShell>
             </div>
+            <Toaster />
         </div>
     );
 }

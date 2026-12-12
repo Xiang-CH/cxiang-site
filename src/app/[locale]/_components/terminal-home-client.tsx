@@ -1,17 +1,23 @@
 import "./terminal-home-client.css";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { skills } from "./skills";
+import { Press_Start_2P } from "next/font/google";
 import { TypewriterText } from "./typewriter-text-client";
 import { GitHubLogoIcon, LinkedInLogoIcon, FileTextIcon } from "@radix-ui/react-icons";
 import XTwitterIcon from "@/components/icons/twitter-icon";
-import Shuffle from "@/components/shuffle";
+import { TerminalName } from "./terminal-name";
 import type { TerminalContent } from "./terminal-content";
 import { TerminalHomeLocalePicker } from "./terminal-home-locale-picker";
 import { TerminalHomeViewTransition } from "./terminal-home-view-transition";
 import { TerminalHomeCliLauncher } from "./terminal-home-cli-launcher";
 
 export type { TerminalContent } from "./terminal-content";
+
+const headingFont = Press_Start_2P({
+    subsets: ["latin"],
+    weight: "400",
+    display: "swap",
+});
 
 function Box({ label, children }: { label: string; children: ReactNode }) {
     return (
@@ -65,24 +71,7 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                             </p>
                             <Cmd>$ whoami</Cmd>
                             <div className="pl-4 border-l-2 border-l-[rgba(200,164,90,0.22)] pt-3">
-                                <Shuffle
-                                    text="Chen Xiang"
-                                    shuffleDirection="right"
-                                    duration={0.35}
-                                    animationMode="evenodd"
-                                    shuffleTimes={1}
-                                    ease="power3.out"
-                                    stagger={0.03}
-                                    threshold={0.1}
-                                    triggerOnce={true}
-                                    triggerOnHover
-                                    respectReducedMotion={true}
-                                    loop={false}
-                                    tag="h1"
-                                    loopDelay={10}
-                                    textAlign="left"
-                                    className="text-[3rem] tracking-tighter scale-y-115"
-                                />
+                                <TerminalName className={headingFont.className} />
                                 {content.locale != "en" && (
                                     <h2 className="text-[clamp(1.5rem,2vw,2.5rem)] opacity-40 leading-none">
                                         <TypewriterText
@@ -178,49 +167,6 @@ export default function TerminalHomeClient({ content }: { content: TerminalConte
                                         <p className="text-[0.72rem] text-(--th-dim) mt-[0.15rem]">
                                             {e.period}
                                         </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </Box>
-
-                        {/* ── Skills ───────────────────────────── */}
-                        <Box label={content.sectionLabels.skills}>
-                            <Cmd>$ ls ./skills/</Cmd>
-                            <div className="flex flex-col gap-4">
-                                {[
-                                    {
-                                        label: content.skillLabels.languages,
-                                        items: skills.languages,
-                                    },
-                                    {
-                                        label: content.skillLabels.frameworks,
-                                        items: skills.frameworks,
-                                    },
-                                    { label: content.skillLabels.tools, items: skills.tools },
-                                ].map((s) => (
-                                    <div key={s.label}>
-                                        <p className="flex items-center gap-2 text-[0.75rem] text-(--th-dim) mb-[0.4rem]">
-                                            <span className="text-(--th-accent) select-none">
-                                                ◇
-                                            </span>
-                                            {s.label}/
-                                        </p>
-                                        <div className="flex">
-                                            <div className="ml-[0.2rem] pl-5 border-l border-(--th-border)" />
-                                            <div className="flex flex-wrap">
-                                                {s.items.map((sk) => (
-                                                    <a
-                                                        key={sk.name}
-                                                        href={sk.href}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="th-skill"
-                                                    >
-                                                        {sk.name}
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        </div>
                                     </div>
                                 ))}
                             </div>

@@ -1,10 +1,8 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
-import { Press_Start_2P } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { setRequestLocale } from "next-intl/server";
 import { getLocaleAlternateUrls, getLocalePath, absoluteUrl } from "@/lib/seo";
-import "@/app/globals.css";
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
@@ -20,12 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
     };
 }
-
-const pressStart = Press_Start_2P({
-    weight: "400",
-    subsets: ["latin"],
-    variable: "--font-press-start-2p",
-});
 
 export default async function Layout({
     children,
@@ -43,8 +35,8 @@ export default async function Layout({
     setRequestLocale(locale);
 
     return (
-        <NextIntlClientProvider>
-            <div lang={locale} className={"ring-0 border-0 " + pressStart.variable}>
+        <NextIntlClientProvider locale={locale} messages={null}>
+            <div lang={locale} className="ring-0 border-0">
                 {children}
             </div>
         </NextIntlClientProvider>

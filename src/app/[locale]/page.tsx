@@ -14,13 +14,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
 
     const isChinese = locale === "zh-CN";
-    // const title = SITE_NAME;
     const description = isChinese
         ? "陈想的个人网站，你可以在这里找到我的全栈软件项目、经验、技术文章，以及我的‘Vibes’。"
         : "Personal website of Chen Xiang, featuring full-stack software engineering projects, experience, technical writing, and my vibes.";
 
     return createPageMetadata({
-        // title,
         description,
         pathname: getLocalePath(locale),
         includeLocaleAlternates: true,
@@ -53,26 +51,17 @@ export default async function Home({ params }: Props) {
         systemInfo: t("terminal.systemInfo"),
         agentMsg: t("terminal.agentMsg"),
         name: t("intro.name"),
-        nameSecondary: t("intro.nameSecondary"),
         typedRole: t("terminal.typedRole"),
         typedRoles: t.raw("terminal.typedRoles"),
         sysInit: t("terminal.sysInit"),
-        sysKernel: t("terminal.sysKernel"),
         cliLauncher: t("terminal.cli.launcher"),
         links: t.raw("intro.links"),
         about: t("terminal.about"),
         stack: t("terminal.stack"),
-        contactIntro: t("terminal.contactIntro"),
         sectionLabels: {
             about: t("main.about.label"),
-            skills: t("main.skills.label"),
             experience: t("main.experience.label"),
             contact: t("main.contact.label"),
-        },
-        skillLabels: {
-            languages: t("main.skills.languages"),
-            frameworks: t("main.skills.frameworks"),
-            tools: t("main.skills.tools"),
         },
         experience: orgs.map((o) => ({
             role: o.position,
